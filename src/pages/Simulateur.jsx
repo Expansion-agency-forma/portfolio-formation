@@ -1186,7 +1186,7 @@ function Resultat({ mode, reponses, contact, partage, onRecommencer, onDemanderV
               <li>Chaque mois : 10 à 18 % de vos nouveaux élèves prennent aussi la version en ligne, et 0,01 à 0,02 % de vos abonnés achètent.</li>
               <li>Publicité : 1 € investi rapporte {String(HYPOTHESES.retourPub[0]).replace('.', ',')} à {String(HYPOTHESES.retourPub[1]).replace('.', ',')} € de ventes, budget déduit.</li>
               <li>Plus le prix est élevé, moins il y a d’acheteurs. Chaque formation supplémentaire rapporte moins que la précédente.</li>
-              <li>Étranger : une langue traduite rapporte environ 70 % de ce que rapporte la publicité en France, à budget égal, budget déduit.</li>
+              <li>Étranger : une langue doublée rapporte environ 70 % de ce que rapporte la publicité en France, à budget égal, budget déduit.</li>
               <li>CFA : prise en charge saisie, −20 % au-delà de 80 % à distance (plancher 4 000 €), 2 à 5 % des candidats signent.</li>
             </ul>
           )}

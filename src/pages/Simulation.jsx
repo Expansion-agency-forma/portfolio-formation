@@ -24,7 +24,7 @@ const CAS = [
     points: [
       'Ventes au lancement auprès de vos anciens élèves',
       'Ventes chaque mois : nouveaux élèves, communauté, publicité',
-      'Le bonus des versions traduites pour vendre à l’étranger',
+      'Le bonus des versions doublées pour vendre à l’étranger, si c’est dans votre projet',
     ],
   },
   {
