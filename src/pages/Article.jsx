@@ -102,7 +102,7 @@ export function EncartSimulateur({ source }) {
           className="btn btn--primary"
           onClick={() => evenementGA('clic_simulateur', { source })}
         >
-          Calculer mon potentiel
+          Calculer ce que je peux gagner
           <Fleche />
         </Link>
         <span>Gratuit · 1 minute · Résultat immédiat</span>

@@ -111,7 +111,7 @@ function Secteur({ secteur }) {
           </p>
           <div className="secteur-hero__boutons" data-reveal style={{ '--reveal-delay': '260ms' }}>
             <Link to={lienSimulateur} className="btn btn--primary">
-              Calculer mon potentiel
+              Calculer ce que je peux gagner
               <Fleche />
             </Link>
             <a href={CALENDLY_URL} target="_blank" rel="noreferrer" className="btn btn--secondary">
@@ -212,7 +212,7 @@ function Secteur({ secteur }) {
             </div>
             <div className="secteur-simu__actions">
               <Link to={lienSimulateur} className="btn btn--primary">
-                Calculer mon potentiel
+                Calculer ce que je peux gagner
                 <Fleche />
               </Link>
               <span>Gratuit · 2 minutes · Résultat immédiat</span>

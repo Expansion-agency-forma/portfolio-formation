@@ -118,13 +118,25 @@ export const QUESTIONS = [
     ],
   },
   {
-    id: 'langues',
+    id: 'etrangerProjet',
     etape: 0,
     si: pasCfa,
+    titre: 'Vendre votre formation à l’étranger, est-ce dans votre projet ?',
+    aide: 'Pour toucher un autre marché, votre formation est doublée dans une autre langue. C’est une option, en plus de la création de votre formation : si ce n’est pas prévu, aucun souci.',
+    options: [
+      { value: 'non', label: 'Non, pas pour l’instant' },
+      { value: 'reflexion', label: 'J’y réfléchis' },
+      { value: 'oui', label: 'Oui, c’est prévu' },
+    ],
+  },
+  {
+    id: 'langues',
+    etape: 0,
+    si: (r) => pasCfa(r) && (r.etrangerProjet === 'oui' || r.etrangerProjet === 'reflexion'),
     type: 'multi',
-    titre: 'Aimeriez-vous traduire votre formation pour vendre à l’étranger ?',
-    aide: 'Choisissez les langues qui vous intéressent',
-    vide: 'Pas de traduction pour l’instant',
+    titre: 'Dans quelles langues aimeriez-vous doubler votre formation ?',
+    aide: 'Le doublage se fait langue par langue : choisissez seulement celles qui vous intéressent vraiment.',
+    vide: 'Je ne sais pas encore',
     options: [
       { value: 'anglais', label: 'Anglais' },
       { value: 'espagnol', label: 'Espagnol' },
@@ -503,7 +515,7 @@ export function calculer(reponses, override = {}) {
   const annee1 = [0, 1].map((i) => caLancement[i] + 12 * netMensuel[i])
 
   // 4. Marchés étrangers (versions traduites), à budget pub égal par langue.
-  const langues = Array.isArray(r.langues) ? r.langues : []
+  const langues = r.etrangerProjet !== 'non' && Array.isArray(r.langues) ? r.langues : []
   const budgetEtranger = budget || 500
   const caPubRef = [budgetEtranger * H.retourPub[0], budgetEtranger * H.retourPub[1]].map((v) => v * MULT_PANIER[k] * valeurPub)
   const etrangerMensuel = caPubRef.map((v) => Math.max(0, v * H.partEtranger - budgetEtranger) * langues.length)
@@ -754,7 +766,7 @@ export function normaliserEmail(brut) {
 }
 
 /* Lien de résultat partageable (sans données personnelles) */
-const CLES_PARTAGE = ['mode', 'type', 'domaine', 'prix', 'prixEnLigne', 'prixCpf', 'npec', 'distance', 'capacite', 'langues', 'eleves', 'anciens', 'abonnes', 'existant', 'formations', 'coaching', 'pub', 'freins', 'delai', 'offre', 'prixPub', 'places', 'budgetPub', 'rappel']
+const CLES_PARTAGE = ['mode', 'type', 'domaine', 'prix', 'prixEnLigne', 'prixCpf', 'npec', 'distance', 'capacite', 'etrangerProjet', 'langues', 'eleves', 'anciens', 'abonnes', 'existant', 'formations', 'coaching', 'pub', 'freins', 'delai', 'offre', 'prixPub', 'places', 'budgetPub', 'rappel']
 
 export function encoderReponses(r) {
   const obj = {}

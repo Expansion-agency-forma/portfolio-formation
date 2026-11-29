@@ -19,7 +19,7 @@ function NotFound() {
             Retour à l’accueil
           </Link>
           <Link to="/simulateur" className="btn btn--secondary">
-            Calculer mon potentiel
+            Calculer ce que je peux gagner
           </Link>
         </div>
         <div className="secteurs-liens">

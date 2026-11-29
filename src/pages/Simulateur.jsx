@@ -911,7 +911,7 @@ function ResultatFormation({ reponses, contact, partage }) {
             À l’étranger, vous n’avez pas encore d’audience : ces ventes viennent de la publicité. Calcul fait
             avec {nombre(res.budgetEtranger)} € de pub par mois et par langue
             {reponses.pub ? '' : ' (vous n’avez pas indiqué de budget, on a pris 500 €)'}, avec des ventes
-            un peu plus faibles qu’en France. La traduction n’est pas comptée dans le coût.
+            un peu plus faibles qu’en France. Le doublage est une option à part : il n’est pas compté dans ces chiffres.
           </p>
         </section>
       )}
@@ -1303,8 +1303,8 @@ function construireDonnees(mode, reponses, infos) {
     coaching: lib('coaching'),
     budget_pub: lib('pub'),
     budget_pub_mensuel: Number(reponses.pub ?? 0),
-    langues: lib('langues'),
-    etranger: (reponses.langues || []).length ? 'Oui' : 'Non',
+    langues: reponses.etrangerProjet === 'non' ? '' : lib('langues'),
+    etranger: { oui: 'Oui, c’est prévu', reflexion: 'J’y réfléchis', non: 'Non' }[reponses.etrangerProjet] || ((reponses.langues || []).length ? 'Oui' : 'Non'),
     freins: lib('freins'),
     prix_en_ligne: Math.round(res.prix),
     lancement_min: Math.round(res.caLancement[0]),

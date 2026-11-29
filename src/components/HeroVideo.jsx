@@ -118,7 +118,7 @@ function HeroVideo() {
         </p>
         <div className="hero-video__cta-boutons">
           <Link to="/simulateur" className="btn btn--primary">
-            Calculer mon potentiel
+            Calculer ce que je peux gagner
             <svg viewBox="0 0 20 20" fill="none" aria-hidden="true">
               <path d="M4 10h11M11 5l5 5-5 5" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" />
             </svg>
