@@ -191,7 +191,7 @@ function Intro({ onStart, cfg, total }) {
           {cfg.texte} {total} questions en un clic, basées sur vos vrais chiffres, sans rien à écrire.
         </p>
         <button type="button" className="btn btn--primary simu-intro__bouton" onClick={onStart}>
-          Calculer ce que je peux gagner
+          Combien rapporte ma formation en ligne ?
           <Fleche />
         </button>
         <p className="simu-confiance">Gratuit · 1 minute · Résultat immédiat</p>

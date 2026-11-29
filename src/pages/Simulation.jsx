@@ -106,7 +106,7 @@ function Simulation() {
           </p>
           <div className="secteur-hero__boutons" data-reveal style={{ '--reveal-delay': '260ms' }}>
             <a href="#simulateur" className="btn btn--primary">
-              Calculer ce que je peux gagner
+              Combien rapporte ma formation en ligne ?
             </a>
             <a href="#ce-que-vous-simulez" className="btn btn--secondary">
               Ce que vous pouvez simuler

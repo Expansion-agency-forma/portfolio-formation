@@ -34,7 +34,7 @@ function Hero() {
             </svg>
           </a>
           <Link to="/simulateur" className="btn btn--secondary">
-            Calculer ce que je peux gagner (1 min)
+            Combien rapporte ma formation en ligne ? (1 min)
           </Link>
         </div>
 

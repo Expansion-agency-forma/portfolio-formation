@@ -75,7 +75,7 @@ function Realisations() {
       <Navbar
         items={[
           { href: '/#services', label: 'Comment ça marche' },
-          { href: '/simulation', label: 'Combien je peux gagner ?', className: 'navbar__simu' },
+          { href: '/simulation', label: 'Combien rapporte ma formation en ligne ?', className: 'navbar__simu' },
           { href: '/#temoignages', label: 'Avis' },
           { href: '/#faq', label: 'FAQ' },
           { href: 'https://expansion-formation.com', label: 'Entreprises' },

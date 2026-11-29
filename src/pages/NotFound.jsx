@@ -19,7 +19,7 @@ function NotFound() {
             Retour à l’accueil
           </Link>
           <Link to="/simulateur" className="btn btn--secondary">
-            Calculer ce que je peux gagner
+            Combien rapporte ma formation en ligne ?
           </Link>
         </div>
         <div className="secteurs-liens">

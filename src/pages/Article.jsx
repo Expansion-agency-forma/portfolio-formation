@@ -102,7 +102,7 @@ export function EncartSimulateur({ source }) {
           className="btn btn--primary"
           onClick={() => evenementGA('clic_simulateur', { source })}
         >
-          Calculer ce que je peux gagner
+          Combien rapporte ma formation en ligne ?
           <Fleche />
         </Link>
         <span>Gratuit · 1 minute · Résultat immédiat</span>
