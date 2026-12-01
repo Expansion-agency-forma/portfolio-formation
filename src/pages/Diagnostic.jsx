@@ -185,10 +185,29 @@ function Notes({ phrases, valeur = {}, onValider }) {
   )
 }
 
+function CarteTemoignage({ t }) {
+  return (
+    <figure className={`quiz-temoignage${t.video ? ' quiz-temoignage--video' : ''}`}>
+      {t.video ? (
+        <video src={t.video} poster={t.affiche || undefined} controls playsInline preload="none" />
+      ) : (
+        t.photo && <img src={t.photo} alt="" loading="lazy" />
+      )}
+      {t.citation && <blockquote>« {t.citation} »</blockquote>}
+      {t.apres && <p className="quiz-temoignage__apres">{t.apres}</p>}
+      <figcaption>
+        {t.prenom}
+        {t.centre ? ` · ${t.centre}` : ''}
+        {t.ville ? ` · ${t.ville}` : ''}
+      </figcaption>
+    </figure>
+  )
+}
+
 function Temoignages({ persona, specialite }) {
-  const reels = TEMOIGNAGES.filter((t) => t.citation && t.prenom)
+  const reels = TEMOIGNAGES.filter((t) => t.prenom && (t.citation || t.video))
   const tri = [...reels].sort((a, b) => {
-    const s = (t) => (t.persona === persona ? 2 : 0) + (t.specialite === specialite ? 1 : 0)
+    const s = (t) => (t.persona === persona ? 2 : 0) + (t.specialite === specialite ? 1 : 0) + (t.video ? 0.5 : 0)
     return s(b) - s(a)
   })
   const choisis = tri.slice(0, 2)
@@ -196,16 +215,19 @@ function Temoignages({ persona, specialite }) {
   return (
     <div className="quiz-temoignages">
       {choisis.map((t) => (
-        <figure className="quiz-temoignage" key={`${t.prenom}-${t.centre}`}>
-          {t.photo && <img src={t.photo} alt="" loading="lazy" />}
-          <blockquote>« {t.citation} »</blockquote>
-          <figcaption>
-            {t.prenom}
-            {t.centre ? ` · ${t.centre}` : ''}
-            {t.ville ? ` · ${t.ville}` : ''}
-          </figcaption>
-        </figure>
+        <CarteTemoignage t={t} key={`${t.prenom}-${t.centre}`} />
       ))}
+    </div>
+  )
+}
+
+function TemoignageFormulaire() {
+  const t = TEMOIGNAGES.find((x) => x.formulaire && x.video && x.prenom)
+  if (!t) return null
+  return (
+    <div className="quiz-temoignages quiz-temoignages--formulaire">
+      <p className="quiz-temoignages__titre">Ce qu’en disent les centres accompagnés</p>
+      <CarteTemoignage t={t} />
     </div>
   )
 }
@@ -906,7 +928,13 @@ export default function Diagnostic() {
   } else if (id === 'microOui') {
     ecran = cadre(<MicroOui onValider={() => suivant()} />, 'Votre plan')
   } else if (id === 'formulaire') {
-    ecran = cadre(<Formulaire onEnvoyer={envoyer} envoi={envoi} />, 'Dernière étape')
+    ecran = cadre(
+      <>
+        <Formulaire onEnvoyer={envoyer} envoi={envoi} />
+        <TemoignageFormulaire />
+      </>,
+      'Dernière étape',
+    )
   } else if (id === 'resultat') {
     ecran = (
       <>

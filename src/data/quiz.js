@@ -68,12 +68,16 @@ export const DOULEURS = [
 // Clients réels uniquement. Un bloc vide (citation '') ne s'affiche pas.
 // persona : A, B, C ou D (celui qui lui ressemble le plus) ; specialite : voir SPECIALITES.
 // photo : chemin d'une image dans /public (ex. '/temoignages/prenom.jpg').
+// video : lien direct vers un .mp4 (vertical de préférence, 30 à 90 s, sous-titré).
+// affiche : image affichée avant la lecture. apres : ce qui a changé, en une phrase (facultatif).
+// Un témoignage s'affiche dès qu'il a un prénom ET une citation ou une vidéo.
+// formulaire: true → cette vidéo s'affiche aussi sous le formulaire (une seule).
 export const TEMOIGNAGES = [
-  { persona: 'A', specialite: 'onglerie', prenom: '', centre: '', ville: '', photo: '', citation: '' }, // À REMPLIR
-  { persona: 'B', specialite: 'technique', prenom: '', centre: '', ville: '', photo: '', citation: '' }, // À REMPLIR
-  { persona: 'C', specialite: 'cils', prenom: '', centre: '', ville: '', photo: '', citation: '' }, // À REMPLIR (client qui a récupéré du temps)
-  { persona: 'D', specialite: 'esthetique', prenom: '', centre: '', ville: '', photo: '', citation: '' }, // À REMPLIR
-  { persona: 'A', specialite: 'coiffure', prenom: '', centre: '', ville: '', photo: '', citation: '' }, // À REMPLIR
+  { persona: 'A', specialite: 'onglerie', prenom: '', centre: '', ville: '', photo: '', citation: '', video: '', affiche: '', apres: '' }, // À REMPLIR
+  { persona: 'B', specialite: 'technique', prenom: '', centre: '', ville: '', photo: '', citation: '', video: '', affiche: '', apres: '' }, // À REMPLIR
+  { persona: 'C', specialite: 'cils', prenom: '', centre: '', ville: '', photo: '', citation: '', video: '', affiche: '', apres: '' }, // À REMPLIR (client qui a récupéré du temps)
+  { persona: 'D', specialite: 'esthetique', prenom: '', centre: '', ville: '', photo: '', citation: '', video: '', affiche: '', apres: '' }, // À REMPLIR
+  { persona: 'A', specialite: 'coiffure', prenom: '', centre: '', ville: '', photo: '', citation: '', video: '', affiche: '', apres: '' }, // À REMPLIR
 ]
 
 // ------------------------------------------------------- Question « oui » ---
