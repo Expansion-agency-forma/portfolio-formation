@@ -147,6 +147,12 @@ export const PAGES = [
     description: 'Votre rendez-vous est confirmé.',
     noindex: true,
   },
+  {
+    path: '/diagnostic',
+    title: 'Diagnostic formation en ligne (test) | Expansion Agency',
+    description: 'Version de test du diagnostic formation en ligne.',
+    noindex: true,
+  },
 ]
 
 export const PAGE_404 = {
