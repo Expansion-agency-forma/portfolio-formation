@@ -4,6 +4,8 @@ import { useEffect, useMemo, useRef, useState } from 'react'
 import { Link } from 'react-router-dom'
 import '../styles/simulateur.css'
 import '../styles/quiz.css'
+import '../styles/quiz-clair.css'
+import { Icone, Niveau, nomIcone, estOrdonnee } from '../components/quiz/Icones'
 import {
   CALENDLY_QUIZ,
   COMMUNAUTE,
@@ -67,6 +69,12 @@ function lire() {
   }
 }
 
+// Surlignage : les mots entre ** sont mis en valeur (ex. « ce qui **vous pèse** le plus »).
+function surligner(texte) {
+  if (typeof texte !== 'string' || !texte.includes('**')) return texte
+  return texte.split('**').map((m, k) => (k % 2 ? <mark className="qz-surligne" key={k}>{m}</mark> : m))
+}
+
 // ------------------------------------------------------------- Écrans ---
 function Cadre({ index, total, onRetour, children, etiquette }) {
   const titreRef = useRef(null)
@@ -75,41 +83,57 @@ function Cadre({ index, total, onRetour, children, etiquette }) {
   }, [index])
   return (
     <div className="simu-question" ref={titreRef}>
-      <div className="simu-question__haut">
-        {index > 0 ? (
-          <button type="button" className="simu-retour" onClick={onRetour}>
-            ← Retour
-          </button>
-        ) : (
-          <span />
-        )}
-        <span className="simu-etape">{etiquette}</span>
-      </div>
-      <div className="simu-progression" role="progressbar" aria-valuenow={index} aria-valuemin={0} aria-valuemax={total}>
-        <span style={{ width: `${Math.round((index / total) * 100)}%` }} />
+      {index > 0 && (
+        <button type="button" className="qz-retour" onClick={onRetour} aria-label="Question précédente">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+            <path d="M14.5 6l-6 6 6 6" />
+          </svg>
+        </button>
+      )}
+      <div className="qz-progression" role="progressbar" aria-label={etiquette} aria-valuenow={index} aria-valuemin={0} aria-valuemax={total}>
+        <span style={{ width: `${Math.max(4, Math.round((index / total) * 100))}%` }} />
       </div>
       {children}
     </div>
   )
 }
 
+function IconeOption({ o, k, options }) {
+  if (estOrdonnee(options)) return <span className="qz-pastille"><Niveau n={k} total={options.length} /></span>
+  const nom = o.icone || nomIcone(o.label)
+  return <span className="qz-pastille"><Icone nom={nom || 'cible'} /></span>
+}
+
 function Choix({ titre, aide, options, onChoisir, valeur }) {
+  const ouiNon = options.length === 2 && options[0].value === 'oui'
   return (
     <>
-      <h2 className="simu-question__titre" tabIndex={-1}>{titre}</h2>
+      <h2 className="simu-question__titre" tabIndex={-1}>{surligner(titre)}</h2>
       {aide && <p className="simu-question__aide">{aide}</p>}
-      <div className="simu-options">
-        {options.map((o) => (
-          <button
-            key={o.value}
-            type="button"
-            className={`simu-option${valeur === o.value ? ' is-actif' : ''}`}
-            onClick={() => onChoisir(o.value)}
-          >
-            {o.label}
-          </button>
-        ))}
-      </div>
+      {ouiNon ? (
+        <div className="qz-tuiles">
+          {options.map((o, k) => (
+            <button key={o.value} type="button" className={`qz-tuile${valeur === o.value ? ' is-actif' : ''}`} onClick={() => onChoisir(o.value)}>
+              <span className="qz-pastille qz-pastille--grande"><Icone nom={k === 0 ? 'check' : 'croix'} /></span>
+              {o.label}
+            </button>
+          ))}
+        </div>
+      ) : (
+        <div className="simu-options">
+          {options.map((o, k) => (
+            <button
+              key={o.value}
+              type="button"
+              className={`simu-option${valeur === o.value ? ' is-actif' : ''}`}
+              onClick={() => onChoisir(o.value)}
+            >
+              <IconeOption o={o} k={k} options={options} />
+              <span className="qz-option__texte">{o.label}</span>
+            </button>
+          ))}
+        </div>
+      )}
     </>
   )
 }
@@ -118,7 +142,7 @@ function Multi({ titre, aide, options, valeur = [], onValider, libelle = 'Contin
   const [sel, setSel] = useState(valeur)
   return (
     <>
-      <h2 className="simu-question__titre" tabIndex={-1}>{titre}</h2>
+      <h2 className="simu-question__titre" tabIndex={-1}>{surligner(titre)}</h2>
       {aide && <p className="simu-question__aide">{aide}</p>}
       <div className="simu-options simu-options--multi">
         {options.map((o) => {
@@ -131,8 +155,9 @@ function Multi({ titre, aide, options, valeur = [], onValider, libelle = 'Contin
               aria-pressed={actif}
               onClick={() => setSel((m) => (m.includes(o.value) ? m.filter((v) => v !== o.value) : [...m, o.value]))}
             >
+              <IconeOption o={o} k={0} options={[o]} />
+              <span className="qz-option__texte">{o.label}</span>
               <span className="simu-option__case" aria-hidden="true">{actif ? '✓' : ''}</span>
-              {o.label}
             </button>
           )
         })}
@@ -152,7 +177,7 @@ function Notes({ phrases, valeur = {}, onValider }) {
   const complet = phrases.every((_, i) => notes[i])
   return (
     <>
-      <h2 className="simu-question__titre" tabIndex={-1}>Ces phrases vous ressemblent-elles ?</h2>
+      <h2 className="simu-question__titre" tabIndex={-1}>{surligner('Ces phrases vous **ressemblent**-elles ?')}</h2>
       <p className="simu-question__aide">1 = pas du tout, 5 = tout à fait.</p>
       <div className="quiz-notes">
         {phrases.map((ph, i) => (
@@ -186,34 +211,45 @@ function Notes({ phrases, valeur = {}, onValider }) {
 }
 
 function CarteTemoignage({ t }) {
+  const spe = SPECIALITES.find((x) => x.value === t.specialite)?.label
+  const legende = (
+    <figcaption className="qz-carte__legende">
+      <strong>{t.prenom}{t.centre ? ` · ${t.centre}` : ''}</strong>
+      {spe && <span>{spe}{t.ville ? ` · ${t.ville}` : ''}</span>}
+    </figcaption>
+  )
+  if (t.video || t.photo) {
+    return (
+      <figure className="qz-carte qz-carte--media">
+        {t.video ? (
+          <video src={t.video} poster={t.affiche || t.photo || undefined} controls playsInline preload="none" />
+        ) : (
+          <img src={t.photo} alt="" loading="lazy" />
+        )}
+        {legende}
+        {(t.citation || t.apres) && <p className="qz-carte__phrase">{t.citation ? `«\u00a0${t.citation}\u00a0»` : t.apres}</p>}
+      </figure>
+    )
+  }
   return (
-    <figure className={`quiz-temoignage${t.video ? ' quiz-temoignage--video' : ''}`}>
-      {t.video ? (
-        <video src={t.video} poster={t.affiche || undefined} controls playsInline preload="none" />
-      ) : (
-        t.photo && <img src={t.photo} alt="" loading="lazy" />
-      )}
-      {t.citation && <blockquote>« {t.citation} »</blockquote>}
-      {t.apres && <p className="quiz-temoignage__apres">{t.apres}</p>}
-      <figcaption>
-        {t.prenom}
-        {t.centre ? ` · ${t.centre}` : ''}
-        {t.ville ? ` · ${t.ville}` : ''}
-      </figcaption>
+    <figure className="qz-carte qz-carte--texte">
+      <blockquote>{`«\u00a0${t.citation}\u00a0»`}</blockquote>
+      {t.apres && <p className="qz-carte__phrase">{t.apres}</p>}
+      {legende}
     </figure>
   )
 }
 
 function Temoignages({ persona, specialite }) {
-  const reels = TEMOIGNAGES.filter((t) => t.prenom && (t.citation || t.video))
+  const reels = TEMOIGNAGES.filter((t) => t.prenom && (t.citation || t.video || t.photo))
   const tri = [...reels].sort((a, b) => {
     const s = (t) => (t.persona === persona ? 2 : 0) + (t.specialite === specialite ? 1 : 0) + (t.video ? 0.5 : 0)
     return s(b) - s(a)
   })
-  const choisis = tri.slice(0, 2)
+  const choisis = tri.slice(0, 6)
   if (!choisis.length) return null
   return (
-    <div className="quiz-temoignages">
+    <div className="qz-carrousel" tabIndex={0} aria-label="Témoignages de centres accompagnés">
       {choisis.map((t) => (
         <CarteTemoignage t={t} key={`${t.prenom}-${t.centre}`} />
       ))}
@@ -225,8 +261,8 @@ function TemoignageFormulaire() {
   const t = TEMOIGNAGES.find((x) => x.formulaire && x.video && x.prenom)
   if (!t) return null
   return (
-    <div className="quiz-temoignages quiz-temoignages--formulaire">
-      <p className="quiz-temoignages__titre">Ce qu’en disent les centres accompagnés</p>
+    <div className="qz-formulaire-temoignage">
+      <p className="qz-formulaire-temoignage__titre">Ce qu’en disent les centres accompagnés</p>
       <CarteTemoignage t={t} />
     </div>
   )
@@ -237,7 +273,7 @@ function PrixEnLigne({ valeur = 400, onValider }) {
   const borne = Math.min(2000, Math.max(97, prix || 97))
   return (
     <>
-      <h2 className="simu-question__titre" tabIndex={-1}>À quel prix aimeriez-vous vendre votre formation en ligne ?</h2>
+      <h2 className="simu-question__titre" tabIndex={-1}>{surligner('À quel prix aimeriez-vous vendre votre **formation en ligne** ?')}</h2>
       <p className="simu-question__aide">C’est votre choix : il n’y a pas de bon ou de mauvais prix. Vous pourrez le changer plus tard.</p>
       <div className="simu-slider">
         <div className="simu-slider__valeur">
@@ -290,7 +326,7 @@ function PrixPresentiel({ valeur = 1200, onValider }) {
   const [prix, setPrix] = useState(valeur)
   return (
     <>
-      <h2 className="simu-question__titre" tabIndex={-1}>Quel est le prix moyen de votre formation en présentiel ?</h2>
+      <h2 className="simu-question__titre" tabIndex={-1}>{surligner('Quel est le **prix moyen** de votre formation en présentiel ?')}</h2>
       <div className="simu-slider">
         <div className="simu-slider__valeur">
           {prix.toLocaleString('fr-FR')} <span>€</span>
@@ -327,12 +363,14 @@ function MicroOui({ onValider }) {
       <p className="simu-compteur">
         {i + 1} / {MICRO_OUI.length}
       </p>
-      <h2 className="simu-question__titre" tabIndex={-1}>{MICRO_OUI[i]}</h2>
-      <div className="simu-options">
-        <button type="button" className="simu-option" onClick={() => (i + 1 < MICRO_OUI.length ? setI(i + 1) : onValider())}>
+      <h2 className="simu-question__titre" tabIndex={-1}>{surligner(MICRO_OUI[i])}</h2>
+      <div className="qz-tuiles" key={i}>
+        <button type="button" className="qz-tuile" onClick={() => (i + 1 < MICRO_OUI.length ? setI(i + 1) : onValider())}>
+          <span className="qz-pastille qz-pastille--grande"><Icone nom="check" /></span>
           Oui
         </button>
-        <button type="button" className="simu-option" onClick={() => (i + 1 < MICRO_OUI.length ? setI(i + 1) : onValider())}>
+        <button type="button" className="qz-tuile" onClick={() => (i + 1 < MICRO_OUI.length ? setI(i + 1) : onValider())}>
+          <span className="qz-pastille qz-pastille--grande"><Icone nom="croix" /></span>
           Pas forcément
         </button>
       </div>
@@ -361,7 +399,7 @@ function Formulaire({ onEnvoyer, envoi }) {
   }
   return (
     <form className="simu-contact" onSubmit={valider} noValidate>
-      <h2 className="simu-question__titre" tabIndex={-1}>Votre plan est prêt.</h2>
+      <h2 className="simu-question__titre" tabIndex={-1}>{surligner('Votre **plan** est prêt.')}</h2>
       <p className="simu-question__aide">Où vous l’envoyer ? Votre résultat chiffré s’affiche juste après.</p>
       <div className="simu-champs">
         {[
@@ -565,7 +603,7 @@ function donneesLead(r, contact) {
   const P = PERSONAS[principal]
   const utm = lireUtm()
   const questionsPersona = (PERSONAS[r.douleur]?.questions || [])
-    .map((q) => `${q.titre} ${lib(q.options, r[`pq_${q.id}`])}`)
+    .map((q) => `${q.titre.replace(/\*\*/g, '')} ${lib(q.options, r[`pq_${q.id}`])}`)
     .join(' | ')
   return {
     date: new Date().toISOString(),
@@ -711,7 +749,7 @@ export default function Diagnostic() {
     ecran = (
       <div className="simu-intro">
         <p className="simu-etape">Diagnostic gratuit · environ 2 minutes</p>
-        <h1 className="simu-question__titre quiz-intro__titre">Combien rapporterait votre formation, une fois en ligne ?</h1>
+        <h1 className="simu-question__titre quiz-intro__titre">{surligner('Combien **rapporterait votre formation**, une fois en ligne ?')}</h1>
         <p className="simu-question__aide">
           Répondez à quelques questions sur votre activité : vous obtenez un diagnostic personnalisé, un plan et une estimation
           chiffrée.
@@ -724,13 +762,13 @@ export default function Diagnostic() {
       </div>
     )
   } else if (id === 'structure') {
-    ecran = cadre(<Choix titre="Quelle est votre situation ?" options={STRUCTURES} valeur={r.structure} onChoisir={(v) => suivant({ structure: v })} />)
+    ecran = cadre(<Choix titre="Quelle est **votre situation** ?" options={STRUCTURES} valeur={r.structure} onChoisir={(v) => suivant({ structure: v })} />)
   } else if (id === 'specialite') {
-    ecran = cadre(<Choix titre="Dans quelle spécialité formez-vous ?" options={SPECIALITES} valeur={r.specialite} onChoisir={(v) => suivant({ specialite: v })} />)
+    ecran = cadre(<Choix titre="Dans quelle **spécialité** formez-vous ?" options={SPECIALITES} valeur={r.specialite} onChoisir={(v) => suivant({ specialite: v })} />)
   } else if (id === 'douleur') {
     ecran = cadre(
       <Choix
-        titre="Qu’est-ce qui vous pèse le plus aujourd’hui ?"
+        titre="Qu’est-ce qui **vous pèse le plus** aujourd’hui ?"
         aide="Choisissez la réponse principale. Vous pourrez en ajouter d’autres juste après."
         options={DOULEURS}
         valeur={r.douleur}
@@ -740,7 +778,7 @@ export default function Diagnostic() {
   } else if (id === 'secondaires') {
     ecran = cadre(
       <Multi
-        titre="Et à côté, qu’est-ce qui vous parle aussi ?"
+        titre="Et à côté, qu’est-ce qui **vous parle aussi** ?"
         aide="Plusieurs réponses possibles."
         options={DOULEURS.filter((d) => d.value !== r.douleur)}
         valeur={r.secondaires}
@@ -751,7 +789,7 @@ export default function Diagnostic() {
   } else if (id === 'preuve') {
     ecran = cadre(
       <>
-        <h2 className="simu-question__titre" tabIndex={-1}>Vous n’êtes pas le premier centre dans ce cas.</h2>
+        <h2 className="simu-question__titre" tabIndex={-1}>{surligner('Vous n’êtes **pas le premier centre** dans ce cas.')}</h2>
         <p className="simu-question__aide">
           {NB_CENTRES_ACCOMPAGNES
             ? `Nous avons déjà accompagné ${NB_CENTRES_ACCOMPAGNES} centres de formation, dont beaucoup partaient de la même situation.`
@@ -785,7 +823,7 @@ export default function Diagnostic() {
     ecran = cadre(
       <>
         {r.oui && <p className="quiz-rappel">{r.oui === 'oui' ? QUESTION_OUI.apresOui : QUESTION_OUI.apresNon}</p>}
-        <Choix titre="Depuis combien de temps vivez-vous cette situation ?" options={DEPUIS} valeur={r.depuis} onChoisir={(v) => suivant({ depuis: v })} />
+        <Choix titre="Depuis **combien de temps** vivez-vous cette situation ?" options={DEPUIS} valeur={r.depuis} onChoisir={(v) => suivant({ depuis: v })} />
       </>,
     )
   } else if (id.startsWith('pq:') && P) {
@@ -796,7 +834,7 @@ export default function Diagnostic() {
   } else if (id === 'adapte') {
     ecran = cadre(
       <>
-        <h2 className="simu-question__titre" tabIndex={-1}>On adapte maintenant votre plan à votre situation.</h2>
+        <h2 className="simu-question__titre" tabIndex={-1}>{surligner('On adapte maintenant votre plan à **votre situation**.')}</h2>
         <p className="simu-question__aide">
           Quelques questions sur votre activité, pour que l’estimation corresponde vraiment à {spe.eleves} et à votre centre.
         </p>
@@ -809,20 +847,20 @@ export default function Diagnostic() {
       'Votre situation',
     )
   } else if (id === 'eleves') {
-    ecran = cadre(<Choix titre="Combien d’élèves formez-vous par an, en présentiel ?" options={ELEVES} valeur={r.eleves} onChoisir={(v) => suivant({ eleves: v })} />, 'Votre situation')
+    ecran = cadre(<Choix titre="Combien d’**élèves** formez-vous par an, en présentiel ?" options={ELEVES} valeur={r.eleves} onChoisir={(v) => suivant({ eleves: v })} />, 'Votre situation')
   } else if (id === 'communaute') {
     ecran = cadre(
-      <Choix titre="Quelle est la taille de votre communauté (Instagram, TikTok, Facebook…) ?" options={COMMUNAUTE} valeur={r.communaute} onChoisir={(v) => suivant({ communaute: v })} />,
+      <Choix titre="Quelle est la taille de **votre communauté** (Instagram, TikTok, Facebook…) ?" options={COMMUNAUTE} valeur={r.communaute} onChoisir={(v) => suivant({ communaute: v })} />,
       'Votre situation',
     )
   } else if (id === 'formations') {
-    ecran = cadre(<Choix titre="Combien de formations proposez-vous ?" options={FORMATIONS} valeur={r.formations} onChoisir={(v) => suivant({ formations: v })} />, 'Votre situation')
+    ecran = cadre(<Choix titre="Combien de **formations** proposez-vous ?" options={FORMATIONS} valeur={r.formations} onChoisir={(v) => suivant({ formations: v })} />, 'Votre situation')
   } else if (id === 'prixPresentiel') {
     ecran = cadre(<PrixPresentiel valeur={r.prixPresentiel} onValider={(v) => suivant({ prixPresentiel: v })} />, 'Votre situation')
   } else if (id === 'international') {
     ecran = cadre(
       <Choix
-        titre="Vendre votre formation à l’étranger, est-ce dans votre projet ?"
+        titre="Vendre votre formation **à l’étranger**, est-ce dans votre projet ?"
         aide="Pour toucher un autre marché, votre formation est doublée dans une autre langue. C’est une option, en plus de la création de votre formation : si ce n’est pas prévu, aucun souci."
         options={[
           { value: 'non', label: 'Non, pas pour l’instant' },
@@ -836,10 +874,10 @@ export default function Diagnostic() {
   } else if (id === 'prixEnLigne') {
     ecran = cadre(<PrixEnLigne valeur={r.prixEnLigne} onValider={(v) => suivant({ prixEnLigne: v })} />, 'Votre objectif')
   } else if (id === 'objectif') {
-    ecran = cadre(<Choix titre="Combien aimeriez-vous générer par mois avec votre formation en ligne ?" options={OBJECTIFS} valeur={r.objectif} onChoisir={(v) => suivant({ objectif: v })} />, 'Votre objectif')
+    ecran = cadre(<Choix titre="Combien aimeriez-vous **générer par mois** avec votre formation en ligne ?" options={OBJECTIFS} valeur={r.objectif} onChoisir={(v) => suivant({ objectif: v })} />, 'Votre objectif')
   } else if (id === 'essaye') {
     ecran = cadre(
-      <Multi titre="Qu’avez-vous déjà essayé ?" aide="Plusieurs réponses possibles." options={DEJA_ESSAYE} valeur={r.essaye} onValider={(v) => suivant({ essaye: v })} />,
+      <Multi titre="Qu’avez-vous **déjà essayé** ?" aide="Plusieurs réponses possibles." options={DEJA_ESSAYE} valeur={r.essaye} onValider={(v) => suivant({ essaye: v })} />,
       'Votre objectif',
     )
   } else if (id === 'essayeReponse') {
@@ -869,7 +907,7 @@ export default function Diagnostic() {
   } else if (id === 'investir') {
     ecran = cadre(
       <Choix
-        titre="Si le potentiel est là, la création de votre formation est-elle envisageable ce trimestre ?"
+        titre="Si le potentiel est là, la création de votre formation est-elle envisageable **ce trimestre** ?"
         options={INVESTIR}
         valeur={r.investir}
         onChoisir={(v) => suivant({ investir: v })}
@@ -877,14 +915,14 @@ export default function Diagnostic() {
       'Votre projet',
     )
   } else if (id === 'decision') {
-    ecran = cadre(<Choix titre="Qui prend la décision ?" options={DECISION} valeur={r.decision} onChoisir={(v) => suivant({ decision: v })} />, 'Votre projet')
+    ecran = cadre(<Choix titre="Qui prend **la décision** ?" options={DECISION} valeur={r.decision} onChoisir={(v) => suivant({ decision: v })} />, 'Votre projet')
   } else if (id === 'diagnostic') {
     const { principal, secondaire } = scorePersonas(r)
     const D = PERSONAS[principal].diagnostic
     ecran = cadre(
       <>
         <p className="simu-etape">Votre diagnostic</p>
-        <h2 className="simu-question__titre" tabIndex={-1}>{D.titre}</h2>
+        <h2 className="simu-question__titre" tabIndex={-1}>{surligner(D.titre)}</h2>
         <p className="simu-question__aide">{D.texte}</p>
         <div className="quiz-encart">
           <strong>L’angle mort</strong>
@@ -908,7 +946,7 @@ export default function Diagnostic() {
     const { principal } = scorePersonas(r)
     ecran = cadre(
       <>
-        <h2 className="simu-question__titre" tabIndex={-1}>Le plan type pour votre situation</h2>
+        <h2 className="simu-question__titre" tabIndex={-1}>{surligner('Le **plan type** pour votre situation')}</h2>
         <ol className="quiz-plan">
           {PERSONAS[principal].plan.map((e) => (
             <li key={e.titre}>
@@ -949,11 +987,10 @@ export default function Diagnostic() {
   }
 
   return (
-    <div className="simu-page" ref={haut}>
-      <header className="simu-header">
-        <Link to="/" className="navbar__brand simu-header__marque">
-          <span className="navbar__brand-dot" aria-hidden="true" />
-          Expansion
+    <div className="simu-page quiz-clair" ref={haut}>
+      <header className="qz-entete">
+        <Link to="/" className="qz-logo" aria-label="Expansion, retour à l’accueil">
+          Expansion<span className="qz-logo__point" aria-hidden="true" />
         </Link>
       </header>
       <main className={`simu-main${id === 'resultat' ? ' simu-main--large' : ''}`}>{ecran}</main>

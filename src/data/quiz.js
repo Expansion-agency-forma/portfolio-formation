@@ -82,7 +82,7 @@ export const TEMOIGNAGES = [
 
 // ------------------------------------------------------- Question « oui » ---
 export const QUESTION_OUI = {
-  titre: 'Une personne qui peut suivre votre formation chez elle, à son rythme, s’inscrit-elle plus facilement ?',
+  titre: 'Une personne qui peut suivre votre formation **chez elle, à son rythme**, s’inscrit-elle plus facilement ?',
   oui: 'Oui, évidemment',
   non: 'Pas forcément',
   apresOui: 'C’est exactement ce que cherchent la plupart des élèves aujourd’hui : apprendre quand elles et ils le peuvent.',
@@ -109,7 +109,7 @@ export const PERSONAS = {
     questions: [
       {
         id: 'refus',
-        titre: 'Combien de demandes devez-vous refuser ou reporter chaque mois ?',
+        titre: 'Combien de demandes devez-vous **refuser ou reporter** chaque mois ?',
         options: [
           { value: 'peu', label: 'Moins de 5' },
           { value: 'moyen', label: '5 à 15' },
@@ -118,7 +118,7 @@ export const PERSONAS = {
       },
       {
         id: 'attente',
-        titre: 'Quel est le délai d’attente pour une place en présentiel ?',
+        titre: 'Quel est le **délai d’attente** pour une place en présentiel ?',
         options: [
           { value: 'court', label: 'Moins d’un mois' },
           { value: 'moyen', label: '1 à 3 mois' },
@@ -127,7 +127,7 @@ export const PERSONAS = {
       },
     ],
     resultat: {
-      titre: 'Dans 12 mois, qu’est-ce qui changerait tout ?',
+      titre: 'Dans 12 mois, qu’est-ce qui **changerait tout** ?',
       options: [
         { value: 'plus_eleves', label: 'Former beaucoup plus d’élèves sans ajouter de sessions' },
         { value: 'ca_stable', label: 'Un chiffre d’affaires qui ne dépend plus du planning' },
@@ -158,7 +158,7 @@ export const PERSONAS = {
     questions: [
       {
         id: 'partCpf',
-        titre: 'Quelle part de votre chiffre d’affaires vient du CPF ?',
+        titre: 'Quelle part de votre chiffre d’affaires **vient du CPF** ?',
         options: [
           { value: 'moitie', label: 'Moins de la moitié' },
           { value: 'majorite', label: 'La majorité' },
@@ -167,7 +167,7 @@ export const PERSONAS = {
       },
       {
         id: 'baisse',
-        titre: 'Avez-vous ressenti une baisse depuis les derniers changements du CPF ?',
+        titre: 'Avez-vous ressenti **une baisse** depuis les derniers changements du CPF ?',
         options: [
           { value: 'oui_forte', label: 'Oui, nettement' },
           { value: 'oui_legere', label: 'Un peu' },
@@ -176,7 +176,7 @@ export const PERSONAS = {
       },
     ],
     resultat: {
-      titre: 'Dans 12 mois, qu’est-ce qui changerait tout ?',
+      titre: 'Dans 12 mois, qu’est-ce qui **changerait tout** ?',
       options: [
         { value: 'second_moteur', label: 'Un deuxième moteur de chiffre d’affaires, en direct' },
         { value: 'tresorerie', label: 'Être payé tout de suite, sans dossier' },
@@ -207,7 +207,7 @@ export const PERSONAS = {
     questions: [
       {
         id: 'jours',
-        titre: 'Combien de jours par semaine passez-vous en présentiel ?',
+        titre: 'Combien de **jours par semaine** passez-vous en présentiel ?',
         options: [
           { value: '1-2', label: '1 à 2 jours' },
           { value: '3-4', label: '3 à 4 jours' },
@@ -216,7 +216,7 @@ export const PERSONAS = {
       },
       {
         id: 'tempsLibre',
-        titre: 'Si vous vous libériez du temps, vous en feriez quoi ?',
+        titre: 'Si vous vous **libériez du temps**, vous en feriez quoi ?',
         options: [
           { value: 'developper', label: 'Développer l’activité' },
           { value: 'nouvelles', label: 'Créer de nouvelles formations' },
@@ -226,7 +226,7 @@ export const PERSONAS = {
       },
       {
         id: 'garder',
-        titre: 'Voulez-vous garder du présentiel ?',
+        titre: 'Voulez-vous **garder du présentiel** ?',
         options: [
           { value: 'moins', label: 'Oui, mais moins' },
           { value: 'avance', label: 'Seulement pour les cours avancés' },
@@ -235,7 +235,7 @@ export const PERSONAS = {
       },
     ],
     resultat: {
-      titre: 'Dans 12 mois, qu’est-ce qui changerait tout ?',
+      titre: 'Dans 12 mois, qu’est-ce qui **changerait tout** ?',
       options: [
         { value: 'moins_presentiel', label: 'Travailler moins en présentiel, en gagnant autant' },
         { value: 'deleguer', label: 'Pouvoir déléguer une partie de la formation' },
@@ -266,7 +266,7 @@ export const PERSONAS = {
     questions: [
       {
         id: 'ambition',
-        titre: 'Quelle est votre priorité de développement ?',
+        titre: 'Quelle est votre **priorité** de développement ?',
         options: [
           { value: 'catalogue', label: 'Mettre plusieurs formations en ligne' },
           { value: 'france', label: 'Toucher toute la France' },
@@ -275,7 +275,7 @@ export const PERSONAS = {
       },
     ],
     resultat: {
-      titre: 'Dans 12 mois, qu’est-ce qui changerait tout ?',
+      titre: 'Dans 12 mois, qu’est-ce qui **changerait tout** ?',
       options: [
         { value: 'catalogue', label: 'Un catalogue de formations en ligne qui se vend toute l’année' },
         { value: 'notoriete', label: 'Devenir une référence dans ma spécialité' },
@@ -351,7 +351,7 @@ export const ENCART_CPF = 'Avec une formation éligible au CPF, l’élève n’
 
 // Micro-oui avant le formulaire.
 export const MICRO_OUI = [
-  'Avoir une formation en ligne qui se vend sans ajouter de sessions, ça vous intéresse ?',
-  'Qu’une équipe s’occupe du tournage, du montage et de la mise en ligne, ce serait un vrai plus ?',
-  'Recevoir votre plan détaillé avec vos chiffres, ça vous serait utile ?',
+  'Avoir une formation en ligne qui **se vend sans ajouter de sessions**, ça vous intéresse ?',
+  'Qu’une équipe s’occupe du **tournage, du montage et de la mise en ligne**, ce serait un vrai plus ?',
+  'Recevoir votre **plan détaillé** avec vos chiffres, ça vous serait utile ?',
 ]
