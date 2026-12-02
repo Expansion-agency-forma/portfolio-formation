@@ -82,5 +82,5 @@ export function nomIcone(label = '') {
 
 // Réponses « ordonnées » : tranches chiffrées ou de durée
 export function estOrdonnee(options) {
-  return options.length >= 3 && options.every((o) => /^(moins|plus|\d|pas de communauté|seulement|presque|la majorité|un peu|oui, nettement|pas vraiment)/i.test(o.label))
+  return options.length >= 3 && options.every((o) => /^(moins|plus|\d|je viens|depuis|pas de communauté|seulement|presque|la majorité|un peu|oui, nettement|pas vraiment)/i.test(o.label))
 }

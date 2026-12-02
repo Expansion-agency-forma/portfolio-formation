@@ -532,7 +532,7 @@ function Resultat({ r, contact }) {
           <div className="quiz-bloc">
             <span>Heures libérées</span>
             <strong>environ {res.heuresLiberees.toLocaleString('fr-FR')} h par an</strong>
-            <small>la théorie passe en vidéo</small>
+            <small>une partie des sessions passe en vidéo</small>
           </div>
         )}
         {res.objectif > 0 && (
@@ -823,7 +823,7 @@ export default function Diagnostic() {
     ecran = cadre(
       <>
         {r.oui && <p className="quiz-rappel">{r.oui === 'oui' ? QUESTION_OUI.apresOui : QUESTION_OUI.apresNon}</p>}
-        <Choix titre="Depuis **combien de temps** vivez-vous cette situation ?" options={DEPUIS} valeur={r.depuis} onChoisir={(v) => suivant({ depuis: v })} />
+        <Choix titre="Depuis combien de temps avez-vous le projet de créer une **formation en ligne** ?" options={DEPUIS} valeur={r.depuis} onChoisir={(v) => suivant({ depuis: v })} />
       </>,
     )
   } else if (id.startsWith('pq:') && P) {

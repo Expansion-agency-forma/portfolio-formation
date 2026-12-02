@@ -90,10 +90,10 @@ export const QUESTION_OUI = {
 }
 
 export const DEPUIS = [
-  { value: 'moins6', label: 'Moins de 6 mois' },
-  { value: '6a12', label: '6 mois à 1 an' },
-  { value: '1a3', label: '1 à 3 ans' },
-  { value: 'plus3', label: 'Plus de 3 ans' },
+  { value: 'recent', label: 'Je viens d’y penser' },
+  { value: 'mois', label: 'Depuis quelques mois' },
+  { value: 'an', label: 'Depuis plus d’un an' },
+  { value: 'annees', label: 'Depuis plusieurs années' },
 ]
 
 // ------------------------------------------------------------------ Personas ---
@@ -191,7 +191,7 @@ export const PERSONAS = {
     },
     secondaire: 'Votre chiffre d’affaires dépend aussi du CPF : une vente en direct vous apporte un deuxième moteur.',
     plan: [
-      { titre: 'On filme votre formation dans votre centre', texte: 'Votre contenu existe déjà : on le transforme en produit en ligne.' },
+      { titre: 'On filme votre formation dans votre centre', texte: 'Théorie et pratique : votre contenu existe déjà, on le transforme en produit en ligne.' },
       { titre: 'Une offre en vente directe', texte: 'Un format accessible, payé directement par l’élève, à côté de votre offre CPF.' },
       { titre: 'Deux moteurs au lieu d’un', texte: 'Le CPF continue, la vente directe sécurise votre trésorerie.' },
     ],
@@ -245,14 +245,14 @@ export const PERSONAS = {
     diagnostic: {
       titre: 'Le centre qui repose sur vos épaules',
       texte: 'Le présentiel est très physique, et tout passe par vous. Votre chiffre d’affaires dépend directement de votre présence : c’est épuisant, et fragile.',
-      angleMort: 'Vous enseignez en présentiel une théorie qui pourrait être apprise en vidéo.',
+      angleMort: 'Ce que vous répétez à chaque session, la théorie comme les gestes, peut être filmé une fois et appris en vidéo.',
       chiffreCle: 'Heures libérées chaque année, en plus du chiffre d’affaires en ligne',
     },
-    secondaire: 'Vous passez aussi beaucoup de temps en présentiel : la théorie en vidéo vous libère des heures chaque semaine.',
+    secondaire: 'Vous passez aussi beaucoup de temps en présentiel : une formation filmée, théorie et pratique, vous libère des heures chaque semaine.',
     plan: [
-      { titre: 'On filme toute la théorie', texte: 'Elle est apprise en vidéo, avant ou à la place des sessions.' },
-      { titre: 'Le présentiel se recentre sur la pratique', texte: 'Moins de jours, plus utiles, moins fatigants.' },
-      { titre: 'La formation en ligne se vend sans vous', texte: 'Un revenu qui continue même quand vous faites une pause.' },
+      { titre: 'On filme votre formation complète', texte: 'Théorie et pratique, dans votre centre, en 2 à 3 jours avec notre équipe.' },
+      { titre: 'Vos élèves apprennent à leur rythme', texte: 'Les gestes sont filmés sous plusieurs angles : ils les revoient autant de fois que nécessaire.' },
+      { titre: 'La formation en ligne se vend sans vous', texte: 'Un revenu qui continue même quand vous faites une pause, avec moins de jours en présentiel si vous le souhaitez.' },
     ],
     angleAppel: 'Présentiel épuisant : travailler moins, autant gagner',
   },
@@ -290,7 +290,7 @@ export const PERSONAS = {
     },
     secondaire: 'Vous voulez aussi développer votre activité : chaque formation filmée devient un produit de plus.',
     plan: [
-      { titre: 'On commence par votre formation phare', texte: 'Celle qui se vend le mieux en présentiel.' },
+      { titre: 'On commence par votre formation phare', texte: 'Celle qui se vend le mieux en présentiel, filmée en entier : théorie et pratique.' },
       { titre: 'On construit votre catalogue', texte: 'Chaque nouvelle formation filmée s’ajoute à votre offre.' },
       { titre: 'On ouvre de nouveaux marchés', texte: 'Toute la France, puis d’autres langues en option, si c’est dans votre projet.' },
     ],
