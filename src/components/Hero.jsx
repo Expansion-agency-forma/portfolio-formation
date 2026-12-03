@@ -33,8 +33,8 @@ function Hero() {
               />
             </svg>
           </a>
-          <Link to="/simulateur" className="btn btn--secondary">
-            Combien rapporte ma formation en ligne ? (1 min)
+          <Link to="/diagnostic" className="btn btn--secondary">
+            Combien rapporte ma formation en ligne ? (2 min)
           </Link>
         </div>
 

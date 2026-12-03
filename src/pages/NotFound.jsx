@@ -18,7 +18,7 @@ function NotFound() {
           <Link to="/" className="btn btn--primary">
             Retour à l’accueil
           </Link>
-          <Link to="/simulateur" className="btn btn--secondary">
+          <Link to="/diagnostic" className="btn btn--secondary">
             Combien rapporte ma formation en ligne ?
           </Link>
         </div>

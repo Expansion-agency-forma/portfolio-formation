@@ -110,7 +110,7 @@ function Cfa() {
     { href: '#leviers', label: 'Ce qu’on apporte' },
     { href: '#methode', label: 'Méthode' },
     { href: '#faq', label: 'FAQ' },
-    { href: '/simulation', label: 'Combien rapporte ma formation en ligne ?', className: 'navbar__simu' },
+    { href: '/diagnostic', label: 'Combien rapporte ma formation en ligne ?', className: 'navbar__simu' },
   ]
 
   return (

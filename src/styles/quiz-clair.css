@@ -3,7 +3,7 @@
    Tout est limité à .quiz-clair : le simulateur et le reste du site ne changent pas.
    ========================================================================== */
 
-body:has(.quiz-clair) { background: #ffffff; }
+body:has(.simu-page.quiz-clair) { background: #ffffff; }
 
 .quiz-clair {
   --qz-or: #c9a84c;
@@ -333,3 +333,17 @@ body:has(.quiz-clair) { background: #ffffff; }
 /* --- Calendly ---------------------------------------------------------- */
 .quiz-clair .simu-calendly { background: #ffffff; border-color: var(--qz-bord); }
 .quiz-clair .quiz-bloc { align-content: start; }
+
+/* --- Accueil : première question intégrée ------------------------------ */
+.quiz-clair.qz-accueil {
+  max-width: 640px;
+  margin: 0 auto;
+  padding: clamp(24px, 4vw, 40px);
+  border-radius: 24px;
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.18);
+  text-align: left;
+}
+.quiz-clair .qz-accueil__etape { margin: 0 0 10px; font-size: 13px; font-weight: 700; letter-spacing: 0.04em; text-transform: uppercase; color: var(--qz-or-fonce); }
+.quiz-clair.qz-accueil .simu-question__titre { margin: 0 0 20px; font-size: clamp(1.5rem, 3.6vw, 2rem); }
+.quiz-clair .qz-accueil__confiance { margin: 18px 0 0; font-size: 13px; color: var(--qz-gris); text-align: center; }
+.quiz-clair.qz-accueil .simu-options { grid-template-columns: 1fr; }

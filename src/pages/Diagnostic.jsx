@@ -607,7 +607,7 @@ function donneesLead(r, contact) {
     .join(' | ')
   return {
     date: new Date().toISOString(),
-    mode: 'Diagnostic (quiz test)',
+    mode: 'Diagnostic',
     prenom: contact.prenom,
     email: contact.email,
     telephone: contact.telephone,

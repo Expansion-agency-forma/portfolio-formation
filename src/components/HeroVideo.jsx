@@ -117,7 +117,7 @@ function HeroVideo() {
           Simulation gratuite basée sur vos vrais chiffres : élèves, abonnés, prix de vos formations.
         </p>
         <div className="hero-video__cta-boutons">
-          <Link to="/simulateur" className="btn btn--primary">
+          <Link to="/diagnostic" className="btn btn--primary">
             Combien rapporte ma formation en ligne ?
             <svg viewBox="0 0 20 20" fill="none" aria-hidden="true">
               <path d="M4 10h11M11 5l5 5-5 5" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" />
@@ -132,7 +132,7 @@ function HeroVideo() {
             Réserver un appel
           </a>
         </div>
-        <p className="simu-confiance">Gratuit · 1 minute · Résultat immédiat</p>
+        <p className="simu-confiance">Gratuit · 2 minutes · Résultat immédiat</p>
       </div>
     </section>
   )

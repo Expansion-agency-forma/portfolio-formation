@@ -34,8 +34,8 @@ function Cta() {
           <span className="cta-final__reassurance">
             Gratuit · Sans engagement · 30 minutes
           </span>
-          <Link to="/simulateur" className="cta-final__lien">
-            Pas encore prêt ? Calculez d’abord votre potentiel en 1 minute
+          <Link to="/diagnostic" className="cta-final__lien">
+            Pas encore prêt ? Calculez d’abord votre potentiel en 2 minutes
           </Link>
         </div>
       </div>

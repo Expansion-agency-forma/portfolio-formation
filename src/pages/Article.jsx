@@ -87,25 +87,25 @@ export function EncartSimulateur({ source }) {
   return (
     <aside className="secteur-simu article-simu" aria-label="Simulateur de potentiel">
       <div>
-        <span className="eyebrow">Simulateur gratuit</span>
+        <span className="eyebrow">Diagnostic gratuit</span>
         <p className="secteur-simu__titre">
           Combien votre formation pourrait-elle <em>vous rapporter&nbsp;?</em>
         </p>
         <p>
-          Répondez à 13 questions sur vos élèves, vos abonnés et vos prix : le simulateur estime ce que vous pourriez
-          vendre dès le lancement, puis chaque mois.
+          Quelques questions sur votre activité, vos élèves et vos prix : vous obtenez un diagnostic personnalisé, un
+          plan et une estimation chiffrée de votre formation en ligne.
         </p>
       </div>
       <div className="secteur-simu__actions">
         <Link
-          to="/simulateur"
+          to="/diagnostic"
           className="btn btn--primary"
           onClick={() => evenementGA('clic_simulateur', { source })}
         >
           Combien rapporte ma formation en ligne ?
           <Fleche />
         </Link>
-        <span>Gratuit · 1 minute · Résultat immédiat</span>
+        <span>Gratuit · 2 minutes · Résultat immédiat</span>
       </div>
     </aside>
   )

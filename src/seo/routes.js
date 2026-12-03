@@ -149,9 +149,8 @@ export const PAGES = [
   },
   {
     path: '/diagnostic',
-    title: 'Diagnostic formation en ligne (test) | Expansion Agency',
-    description: 'Version de test du diagnostic formation en ligne.',
-    noindex: true,
+    title: 'Combien rapporterait votre formation en ligne ? Diagnostic gratuit | Expansion Agency',
+    description: 'Diagnostic gratuit en 2 minutes pour les centres de formation : estimation chiffrée, plan adapté à votre situation et prochaines étapes pour mettre votre formation en ligne.',
   },
 ]
 

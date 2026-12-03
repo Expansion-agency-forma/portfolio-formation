@@ -73,7 +73,7 @@ function Secteur({ secteur }) {
   const parent = secteur.parent ? SECTEURS.find((s) => s.slug === secteur.parent) : null
   const specialites = METIERS.filter((m) => m.parent === (parent ? parent.slug : secteur.slug) && m.slug !== secteur.slug)
   const autres = SECTEURS.filter((s) => s.slug !== secteur.slug && s.slug !== secteur.parent)
-  const lienSimulateur = `/simulateur?d=${secteur.domaine}`
+  const lienSimulateur = '/diagnostic'
 
   const nav = [
     { href: '#pourquoi', label: 'Pourquoi' },
@@ -200,14 +200,14 @@ function Secteur({ secteur }) {
         <section className="secteur-section">
           <div className="secteur-simu" data-reveal>
             <div>
-              <span className="eyebrow">Simulateur gratuit</span>
+              <span className="eyebrow">Diagnostic gratuit</span>
               <h2 className="secteur-simu__titre">
                 Combien votre formation pourrait-elle{' '}
                 <em>vous rapporter&nbsp;?</em>
               </h2>
               <p>
-                Répondez à quelques questions sur vos élèves, vos abonnés et vos prix : le simulateur estime ce que
-                vous pourriez vendre dès le lancement, puis chaque mois.
+                Quelques questions sur votre activité, vos élèves et vos prix : vous obtenez un diagnostic personnalisé,
+                un plan et une estimation chiffrée de votre formation en ligne.
               </p>
             </div>
             <div className="secteur-simu__actions">
