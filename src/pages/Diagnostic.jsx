@@ -967,7 +967,7 @@ export default function Diagnostic() {
     const D = PERSONAS[principal].diagnostic
     ecran = cadre(
       <>
-        <p className="simu-etape">Votre diagnostic</p>
+        <p className="simu-etape">Résumé de votre situation</p>
         <h2 className="simu-question__titre" tabIndex={-1}>{surligner(D.titre)}</h2>
         <p className="quiz-resume">{resumeSituation(r)}</p>
         <p className="simu-question__aide">{D.texte}</p>
@@ -991,7 +991,7 @@ export default function Diagnostic() {
           </button>
         </div>
       </>,
-      'Votre diagnostic',
+      'Résumé de votre situation',
     )
   } else if (id === 'plan') {
     const { principal } = scorePersonas(r)
