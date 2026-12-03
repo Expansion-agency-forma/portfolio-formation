@@ -353,3 +353,8 @@ body:has(.simu-page.quiz-clair) { background: #ffffff; }
 .quiz-clair .qz-options--grille .simu-option { min-height: 56px; padding: 10px 12px 10px 10px; gap: 10px; font-size: 15px; line-height: 1.25; }
 .quiz-clair .qz-options--grille .qz-pastille { flex-basis: 32px; width: 32px; height: 32px; }
 @media (max-width: 359px) { .quiz-clair .qz-options--grille { grid-template-columns: 1fr; } }
+
+/* Texte des blocs lisible sur fond blanc */
+.quiz-clair .quiz-bloc > span { color: var(--qz-or-fonce); font-weight: 600; }
+.quiz-clair .quiz-bloc p, .quiz-clair .quiz-bloc small { color: var(--qz-texte); }
+.quiz-clair .quiz-resume { margin: -4px 0 0; padding: 14px 16px; border-radius: 14px; background: #f7f4ee; color: var(--qz-texte); font-size: 16px; line-height: 1.55; }

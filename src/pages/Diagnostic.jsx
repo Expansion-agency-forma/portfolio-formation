@@ -69,6 +69,36 @@ function lire() {
   }
 }
 
+// Phrases personnalisées à partir des réponses ------------------------------
+const STRUCTURE_VOUS = {
+  independant: 'Vous formez en indépendant',
+  centre: 'Vous avez un centre avec une équipe',
+  multi: 'Vous dirigez un organisme multi-formations',
+}
+// « Onglerie » → « onglerie », mais « BTP et bâtiment » reste tel quel.
+function minuscule(t = '') {
+  return /^[A-ZÀ-Ý]{2}/.test(t) ? t : t.charAt(0).toLowerCase() + t.slice(1)
+}
+function enListe(mots) {
+  return mots.length > 1 ? `${mots.slice(0, -1).join(', ')} et ${mots[mots.length - 1]}` : mots[0] || ''
+}
+function resumeSituation(r) {
+  const spe = SPECIALITES.find((s) => s.value === r.specialite)
+  const qui = STRUCTURE_VOUS[r.structure] || 'Vous formez'
+  const domaine = spe && spe.value !== 'autre' ? ` en ${minuscule(spe.label)}` : ''
+  const eleves = ELEVES.find((e) => e.value === r.eleves)
+  const volume = eleves ? `, avec ${minuscule(eleves.label)} élèves par an en présentiel` : ''
+  const douleur = DOULEURS.find((d) => d.value === r.douleur)?.vous
+  return `${qui}${domaine}${volume}${douleur ? `, et vous nous avez dit que ${douleur}` : ''}.`
+}
+function introEssais(essaye = []) {
+  const faits = essaye.map((v) => DEJA_ESSAYE.find((x) => x.value === v)?.essai).filter(Boolean)
+  if (faits.length) {
+    return `Vous avez déjà essayé de ${enListe(faits.map((f, k) => (k ? `de ${f}` : f)))}. Ce sont de bons réflexes, mais visiblement, ça n’a pas encore suffi à vendre votre formation en ligne.`
+  }
+  return 'Vous n’avez pas encore franchi le pas : c’est le cas de la plupart des centres que nous accompagnons, souvent faute de temps.'
+}
+
 // Surlignage : les mots entre ** sont mis en valeur (ex. « ce qui **vous pèse** le plus »).
 function surligner(texte) {
   if (typeof texte !== 'string' || !texte.includes('**')) return texte
@@ -792,11 +822,11 @@ export default function Diagnostic() {
   } else if (id === 'secondaires') {
     ecran = cadre(
       <Multi
-        titre="Et à côté, qu’est-ce qui **vous parle aussi** ?"
-        aide="Plusieurs réponses possibles."
+        titre="D’autres situations **vous concernent-elles** aussi ?"
+        aide="Facultatif : cochez celles qui vous concernent aussi, ou passez directement à la suite."
         options={DOULEURS.filter((d) => d.value !== r.douleur)}
         valeur={r.secondaires}
-        vide="Rien d’autre, continuer"
+        vide="Aucune autre, continuer"
         onValider={(v) => suivant({ secondaires: v })}
       />,
     )
@@ -822,10 +852,7 @@ export default function Diagnostic() {
       <>
         <Choix
           titre={QUESTION_OUI.titre}
-          options={[
-            { value: 'oui', label: QUESTION_OUI.oui },
-            { value: 'non', label: QUESTION_OUI.non },
-          ]}
+          options={QUESTION_OUI.options}
           valeur={r.oui}
           onChoisir={(v) => suivant({ oui: v })}
         />
@@ -836,7 +863,7 @@ export default function Diagnostic() {
   } else if (id === 'depuis') {
     ecran = cadre(
       <>
-        {r.oui && <p className="quiz-rappel">{r.oui === 'oui' ? QUESTION_OUI.apresOui : QUESTION_OUI.apresNon}</p>}
+        {QUESTION_OUI.apres[r.oui] && <p className="quiz-rappel">{QUESTION_OUI.apres[r.oui]}</p>}
         <Choix titre="Depuis combien de temps avez-vous le projet de créer une **formation en ligne** ?" options={DEPUIS} valeur={r.depuis} onChoisir={(v) => suivant({ depuis: v })} />
       </>,
     )
@@ -897,7 +924,8 @@ export default function Diagnostic() {
   } else if (id === 'essayeReponse') {
     ecran = cadre(
       <>
-        <h2 className="simu-question__titre" tabIndex={-1}>Ce que ça nous dit</h2>
+        <h2 className="simu-question__titre" tabIndex={-1}>{surligner('D’après **ce que vous nous dites**')}</h2>
+        <p className="simu-question__aide">{introEssais(r.essaye)}</p>
         <div className="quiz-reponses">
           {(r.essaye || []).map((v) => {
             const o = DEJA_ESSAYE.find((x) => x.value === v)
@@ -921,7 +949,8 @@ export default function Diagnostic() {
   } else if (id === 'investir') {
     ecran = cadre(
       <Choix
-        titre="Si le potentiel est là, la création de votre formation est-elle envisageable **ce trimestre** ?"
+        titre="Quand aimeriez-vous **lancer votre formation en ligne** ?"
+        aide="Pour vous proposer un plan réaliste, adapté à votre calendrier."
         options={INVESTIR}
         valeur={r.investir}
         onChoisir={(v) => suivant({ investir: v })}
@@ -937,14 +966,19 @@ export default function Diagnostic() {
       <>
         <p className="simu-etape">Votre diagnostic</p>
         <h2 className="simu-question__titre" tabIndex={-1}>{surligner(D.titre)}</h2>
+        <p className="quiz-resume">{resumeSituation(r)}</p>
         <p className="simu-question__aide">{D.texte}</p>
         <div className="quiz-encart">
-          <strong>L’angle mort</strong>
+          <strong>Ce que vous ne voyez peut-être pas encore</strong>
           <p>{D.angleMort}</p>
         </div>
         {secondaire && (
           <div className="quiz-encart quiz-encart--doux">
-            <strong>À noter aussi</strong>
+            <strong>
+              {(r.secondaires || []).includes(secondaire)
+                ? `Vous nous avez aussi dit que ${DOULEURS.find((d) => d.value === secondaire)?.vous}`
+                : 'Une autre piste pour vous'}
+            </strong>
             <p>{PERSONAS[secondaire].secondaire}</p>
           </div>
         )}

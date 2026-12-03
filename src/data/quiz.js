@@ -71,10 +71,11 @@ export const STRUCTURES = [
 // ----------------------------------------------------------------- Douleurs ---
 // Chaque douleur pointe vers un persona (A, B, C, D). Les noms ne s'affichent jamais.
 export const DOULEURS = [
-  { value: 'A', label: 'Mes sessions sont pleines, je refuse des élèves' },
-  { value: 'B', label: 'Mon chiffre d’affaires dépend trop du CPF' },
-  { value: 'C', label: 'Je passe trop de temps en présentiel' },
-  { value: 'D', label: 'Je veux développer mon activité : nouvelles formations, nouveaux marchés' },
+  // « vous » : la même idée, reformulée pour le diagnostic (« vous nous avez dit que… »).
+  { value: 'A', label: 'Mes sessions sont pleines, je refuse des élèves', vous: 'vos sessions sont pleines et vous devez refuser des élèves' },
+  { value: 'B', label: 'Mon chiffre d’affaires dépend trop du CPF', vous: 'votre chiffre d’affaires dépend beaucoup du CPF' },
+  { value: 'C', label: 'Je passe trop de temps en présentiel', vous: 'vous passez trop de temps en présentiel' },
+  { value: 'D', label: 'Je veux développer mon activité : nouvelles formations, nouveaux marchés', vous: 'vous voulez développer votre activité vers de nouvelles formations ou de nouveaux marchés' },
 ]
 
 // ------------------------------------------------------------- Témoignages ---
@@ -95,11 +96,17 @@ export const TEMOIGNAGES = [
 
 // ------------------------------------------------------- Question « oui » ---
 export const QUESTION_OUI = {
-  titre: 'Une personne qui peut suivre votre formation **chez elle, à son rythme**, s’inscrit-elle plus facilement ?',
-  oui: 'Oui, évidemment',
-  non: 'Pas forcément',
-  apresOui: 'C’est exactement ce que cherchent la plupart des élèves aujourd’hui : apprendre quand elles et ils le peuvent.',
-  apresNon: 'C’est vrai pour certains publics. Pour beaucoup d’autres, la souplesse fait toute la différence.',
+  titre: 'Une formation que vos élèves peuvent suivre **depuis chez eux, à leur rythme** : pensez-vous que ça vous apporterait plus d’inscriptions ?',
+  options: [
+    { value: 'oui', label: 'Oui, sûrement', icone: 'courbe' },
+    { value: 'peut-etre', label: 'Peut-être, ça dépend des élèves', icone: 'personnes' },
+    { value: 'non', label: 'Je ne pense pas', icone: 'pause' },
+  ],
+  apres: {
+    oui: 'C’est ce que cherchent beaucoup d’élèves aujourd’hui : apprendre quand ils le peuvent, sans attendre la prochaine session.',
+    'peut-etre': 'C’est juste, tout dépend du public. Pour une bonne partie des élèves, pouvoir apprendre à son rythme fait la différence.',
+    non: 'C’est vrai pour certains publics. Pour d’autres, la souplesse est justement ce qui déclenche l’inscription.',
+  },
 }
 
 export const DEPUIS = [
@@ -148,12 +155,12 @@ export const PERSONAS = {
       ],
     },
     diagnostic: {
-      titre: 'Le plafond du présentiel',
+      titre: 'Votre centre est déjà plein',
       texte: 'Votre activité a déjà prouvé sa valeur : la demande est là. Ce qui vous limite, c’est le nombre de places. Chaque demande refusée est un chiffre d’affaires qui part ailleurs.',
       angleMort: 'Les personnes que vous refusez aujourd’hui pourraient déjà suivre votre formation en ligne, en attendant une place ou à la place du présentiel.',
       chiffreCle: 'Chiffre d’affaires en ligne en plus, sans ajouter une seule session',
     },
-    secondaire: 'Vous refusez aussi des élèves : la formation en ligne absorbe cette demande sans toucher à votre planning.',
+    secondaire: 'La formation en ligne peut absorber cette demande, sans toucher à votre planning.',
     plan: [
       { titre: 'On filme votre formation dans votre centre', texte: 'Théorie et pratique, en 2 à 3 jours, avec notre équipe.' },
       { titre: 'Elle devient un produit en ligne', texte: 'Montage, habillage, mise en ligne : vos élèves l’achètent sans attendre une place.' },
@@ -197,12 +204,12 @@ export const PERSONAS = {
       ],
     },
     diagnostic: {
-      titre: 'La dépendance au CPF',
+      titre: 'Votre chiffre d’affaires repose sur le CPF',
       texte: 'Le CPF reste un excellent levier, et il n’est pas question de l’abandonner. Mais quand il représente l’essentiel de votre chiffre d’affaires, chaque changement de règle vous touche directement.',
       angleMort: 'Une formation en ligne vendue en direct est encaissée tout de suite, sans dossier : c’est un deuxième moteur, à côté du CPF.',
       chiffreCle: 'Chiffre d’affaires encaissé en direct, sans dossier',
     },
-    secondaire: 'Votre chiffre d’affaires dépend aussi du CPF : une vente en direct vous apporte un deuxième moteur.',
+    secondaire: 'Une formation vendue en direct vous apporte un deuxième moteur, à côté du CPF.',
     plan: [
       { titre: 'On filme votre formation dans votre centre', texte: 'Théorie et pratique : votre contenu existe déjà, on le transforme en produit en ligne.' },
       { titre: 'Une offre en vente directe', texte: 'Un format accessible, payé directement par l’élève, à côté de votre offre CPF.' },
@@ -256,12 +263,12 @@ export const PERSONAS = {
       ],
     },
     diagnostic: {
-      titre: 'Le centre qui repose sur vos épaules',
+      titre: 'Votre activité repose sur vos épaules',
       texte: 'Le présentiel est très physique, et tout passe par vous. Votre chiffre d’affaires dépend directement de votre présence : c’est épuisant, et fragile.',
       angleMort: 'Ce que vous répétez à chaque session, la théorie comme les gestes, peut être filmé une fois et appris en vidéo.',
       chiffreCle: 'Heures libérées chaque année, en plus du chiffre d’affaires en ligne',
     },
-    secondaire: 'Vous passez aussi beaucoup de temps en présentiel : une formation filmée, théorie et pratique, vous libère des heures chaque semaine.',
+    secondaire: 'Une formation filmée, théorie et pratique, peut vous libérer des heures chaque semaine.',
     plan: [
       { titre: 'On filme votre formation complète', texte: 'Théorie et pratique, dans votre centre, en 2 à 3 jours avec notre équipe.' },
       { titre: 'Vos élèves apprennent à leur rythme', texte: 'Les gestes sont filmés sous plusieurs angles : ils les revoient autant de fois que nécessaire.' },
@@ -296,12 +303,12 @@ export const PERSONAS = {
       ],
     },
     diagnostic: {
-      titre: 'Le potentiel qui dort',
+      titre: 'Votre savoir-faire peut aller beaucoup plus loin',
       texte: 'Votre savoir-faire peut toucher bien plus de monde que vos sessions actuelles. Aujourd’hui, il reste limité à votre ville et à votre agenda.',
       angleMort: 'Une seule formation bien filmée peut être vendue partout, et doublée dans d’autres langues si c’est dans votre projet.',
       chiffreCle: 'Chiffre d’affaires en ligne, avec le bonus de vos autres formations',
     },
-    secondaire: 'Vous voulez aussi développer votre activité : chaque formation filmée devient un produit de plus.',
+    secondaire: 'Chaque formation filmée devient un produit de plus à proposer, partout en France.',
     plan: [
       { titre: 'On commence par votre formation phare', texte: 'Celle qui se vend le mieux en présentiel, filmée en entier : théorie et pratique.' },
       { titre: 'On construit votre catalogue', texte: 'Chaque nouvelle formation filmée s’ajoute à votre offre.' },
@@ -313,14 +320,14 @@ export const PERSONAS = {
 
 // ---------------------------------------------- « Qu'avez-vous déjà essayé ? » ---
 export const DEJA_ESSAYE = [
-  { value: 'rien', label: 'Rien pour l’instant', reponse: 'C’est souvent le cas : on ne sait pas par où commencer. Bonne nouvelle, vous partez sans mauvaise habitude à corriger.' },
-  { value: 'filme_seul', label: 'Filmer moi-même', reponse: 'Filmer seul, c’est long et le rendu ne reflète pas toujours la qualité de votre formation. Le son, la lumière et le montage font la différence aux yeux de l’élève.' },
-  { value: 'plateforme', label: 'Une plateforme en ligne', reponse: 'La plateforme héberge la formation, mais elle ne la crée pas. Sans un contenu bien filmé et structuré, elle reste vide.' },
-  { value: 'reseaux', label: 'Publier sur les réseaux', reponse: 'Les réseaux attirent l’attention, mais sans produit à vendre en ligne, cette attention ne se transforme pas en chiffre d’affaires.' },
-  { value: 'pub', label: 'De la publicité', reponse: 'La publicité amplifie ce qui existe déjà. Avec un produit en ligne, chaque euro dépensé peut être rentabilisé sans session en plus.' },
-  { value: 'pas_temps', label: 'J’y ai pensé, sans avoir le temps', reponse: 'C’est la raison la plus fréquente. C’est justement pour ça qu’on s’occupe de tout : tournage, montage, mise en ligne.' },
+  { value: 'rien', label: 'Rien pour l’instant', essai: '', reponse: 'C’est souvent le cas : on ne sait pas par où commencer. Bonne nouvelle, vous partez sans mauvaise habitude à corriger.' },
+  { value: 'filme_seul', label: 'Filmer moi-même', essai: 'filmer vous-même', reponse: 'Filmer seul, c’est long et le rendu ne reflète pas toujours la qualité de votre formation. Le son, la lumière et le montage font la différence aux yeux de l’élève.' },
+  { value: 'plateforme', label: 'Une plateforme en ligne', essai: 'passer par une plateforme en ligne', reponse: 'La plateforme héberge la formation, mais elle ne la crée pas. Sans un contenu bien filmé et structuré, elle reste vide.' },
+  { value: 'reseaux', label: 'Publier sur les réseaux', essai: 'publier sur les réseaux', reponse: 'Les réseaux attirent l’attention, mais sans produit à vendre en ligne, cette attention ne se transforme pas en chiffre d’affaires.' },
+  { value: 'pub', label: 'De la publicité', essai: 'faire de la publicité', reponse: 'La publicité amplifie ce qui existe déjà. Avec un produit en ligne, chaque euro dépensé peut être rentabilisé sans session en plus.' },
+  { value: 'pas_temps', label: 'J’y ai pensé, sans avoir le temps', essai: '', reponse: 'C’est la raison la plus fréquente. C’est justement pour ça qu’on s’occupe de tout : tournage, montage, mise en ligne.' },
 ]
-export const LEVIER_MANQUANT = 'Dans tous les cas, il manquait un levier : un produit en ligne, filmé et structuré, prêt à être vendu.'
+export const LEVIER_MANQUANT = 'À notre avis, il vous manque surtout un levier : un produit en ligne, filmé et structuré, prêt à être vendu.'
 
 // ---------------------------------------------------------- Qualification ---
 export const ELEVES = [
@@ -347,9 +354,9 @@ export const OBJECTIFS = [
   { value: 10000, label: '10 000 € ou plus par mois' },
 ]
 export const INVESTIR = [
-  { value: 'trimestre', label: 'Oui, ce trimestre' },
-  { value: '3-6mois', label: 'Dans 3 à 6 mois' },
-  { value: 'pas_maintenant', label: 'Pas pour l’instant' },
+  { value: 'trimestre', label: 'Dans les 3 prochains mois', icone: 'agenda' },
+  { value: '3-6mois', label: 'D’ici 3 à 6 mois', icone: 'agenda' },
+  { value: 'pas_maintenant', label: 'Plus tard, je me renseigne', icone: 'pause' },
 ]
 export const DECISION = [
   { value: 'moi', label: 'Moi' },
