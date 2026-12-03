@@ -611,11 +611,25 @@ function donneesLead(r, contact) {
     prenom: contact.prenom,
     email: contact.email,
     telephone: contact.telephone,
-    chaleur: { haut: 'Chaud', moyen: 'Tiède', hors_cible: 'Hors cible' }[niveau],
+    // Valeurs attendues par le scénario Make (Sheet « Chaleur » + alerte Telegram) : chaud / tiede / froid
+    chaleur: { haut: 'chaud', moyen: 'tiede' }[niveau] || 'froid',
     score,
     qualifie: niveau === 'haut' ? 'oui' : 'non',
     domaine: lib(SPECIALITES, r.specialite),
     structure: lib(STRUCTURES, r.structure),
+    // Colonnes déjà présentes dans la feuille Leads et dans l'alerte Telegram
+    role: lib(STRUCTURES, r.structure),
+    type_offre: 'Formation en ligne (diagnostic)',
+    delai: lib(INVESTIR, r.investir),
+    freins: [
+      `Profil : ${P.diagnostic.titre}`,
+      secondaire ? `aussi : ${PERSONAS[secondaire].diagnostic.titre}` : '',
+      `Angle d’appel : ${P.angleAppel}`,
+      res?.heuresLiberees && principal === 'C' ? `${res.heuresLiberees} h libérées/an` : '',
+      hc ? 'Hors cible' : '',
+    ]
+      .filter(Boolean)
+      .join(' · '),
     persona_principal: P.diagnostic.titre,
     persona_secondaire: secondaire ? PERSONAS[secondaire].diagnostic.titre : '',
     angle_appel: P.angleAppel,
