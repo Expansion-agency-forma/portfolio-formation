@@ -26,8 +26,14 @@ export const LOOMS = {
   onglerie: '',
   cils: '',
   esthetique: '',
+  maquillage: '',
   coiffure: '',
-  technique: '',
+  'bien-etre': '',
+  animalier: '',
+  btp: '',
+  energie: '',
+  mecanique: '',
+  cuisine: '',
   autre: '',
 }
 
@@ -41,12 +47,19 @@ export const CONTENU_GRATUIT = [
 // -------------------------------------------------------------- Spécialités ---
 // « eleves » sert à personnaliser les phrases : « vos élèves en prothésie ongulaire ».
 export const SPECIALITES = [
-  { value: 'onglerie', label: 'Onglerie', eleves: 'vos élèves en prothésie ongulaire', geste: 'la pose' },
-  { value: 'cils', label: 'Cils et regard', eleves: 'vos élèves en extension de cils', geste: 'la pose de cils' },
-  { value: 'esthetique', label: 'Esthétique et soins', eleves: 'vos élèves en esthétique', geste: 'le soin' },
-  { value: 'coiffure', label: 'Coiffure', eleves: 'vos élèves en coiffure', geste: 'la technique' },
-  { value: 'technique', label: 'Métiers techniques (VTC, BTP…)', eleves: 'vos stagiaires', geste: 'la pratique' },
-  { value: 'autre', label: 'Autre spécialité', eleves: 'vos élèves', geste: 'la pratique' },
+  // Beauté d'abord, puis les autres métiers manuels.
+  { value: 'onglerie', label: 'Onglerie', icone: 'ongle', eleves: 'vos élèves en prothésie ongulaire', geste: 'la pose' },
+  { value: 'cils', label: 'Cils et regard', icone: 'oeil', eleves: 'vos élèves en extension de cils', geste: 'la pose de cils' },
+  { value: 'esthetique', label: 'Esthétique et soins', icone: 'goutte', eleves: 'vos élèves en esthétique', geste: 'le soin' },
+  { value: 'maquillage', label: 'Maquillage', icone: 'pinceau', eleves: 'vos élèves en maquillage', geste: 'la technique' },
+  { value: 'coiffure', label: 'Coiffure', icone: 'ciseaux', eleves: 'vos élèves en coiffure', geste: 'la technique' },
+  { value: 'bien-etre', label: 'Massage et bien-être', icone: 'main', eleves: 'vos élèves en massage', geste: 'le protocole' },
+  { value: 'animalier', label: 'Toilettage et animaux', icone: 'patte', eleves: 'vos élèves en toilettage', geste: 'la technique' },
+  { value: 'btp', label: 'BTP et bâtiment', icone: 'batiment', eleves: 'vos stagiaires', geste: 'la pratique sur chantier' },
+  { value: 'energie', label: 'Solaire et énergie', icone: 'soleil', eleves: 'vos stagiaires', geste: 'l’installation' },
+  { value: 'mecanique', label: 'Mécanique et auto', icone: 'outil', eleves: 'vos stagiaires en mécanique', geste: 'la pratique' },
+  { value: 'cuisine', label: 'Cuisine et pâtisserie', icone: 'toque', eleves: 'vos élèves en cuisine', geste: 'la recette' },
+  { value: 'autre', label: 'Autre métier', icone: 'etincelle', eleves: 'vos élèves', geste: 'la pratique' },
 ]
 
 export const STRUCTURES = [
@@ -74,7 +87,7 @@ export const DOULEURS = [
 // formulaire: true → cette vidéo s'affiche aussi sous le formulaire (une seule).
 export const TEMOIGNAGES = [
   { persona: 'A', specialite: 'onglerie', prenom: '', centre: '', ville: '', photo: '', citation: '', video: '', affiche: '', apres: '' }, // À REMPLIR
-  { persona: 'B', specialite: 'technique', prenom: '', centre: '', ville: '', photo: '', citation: '', video: '', affiche: '', apres: '' }, // À REMPLIR
+  { persona: 'B', specialite: 'btp', prenom: '', centre: '', ville: '', photo: '', citation: '', video: '', affiche: '', apres: '' }, // À REMPLIR
   { persona: 'C', specialite: 'cils', prenom: '', centre: '', ville: '', photo: '', citation: '', video: '', affiche: '', apres: '' }, // À REMPLIR (client qui a récupéré du temps)
   { persona: 'D', specialite: 'esthetique', prenom: '', centre: '', ville: '', photo: '', citation: '', video: '', affiche: '', apres: '' }, // À REMPLIR
   { persona: 'A', specialite: 'coiffure', prenom: '', centre: '', ville: '', photo: '', citation: '', video: '', affiche: '', apres: '' }, // À REMPLIR

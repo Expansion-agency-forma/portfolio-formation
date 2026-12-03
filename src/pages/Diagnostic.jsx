@@ -104,7 +104,7 @@ function IconeOption({ o, k, options }) {
   return <span className="qz-pastille"><Icone nom={nom || 'cible'} /></span>
 }
 
-function Choix({ titre, aide, options, onChoisir, valeur }) {
+function Choix({ titre, aide, options, onChoisir, valeur, compact = false }) {
   const ouiNon = options.length === 2 && options[0].value === 'oui'
   return (
     <>
@@ -120,7 +120,7 @@ function Choix({ titre, aide, options, onChoisir, valeur }) {
           ))}
         </div>
       ) : (
-        <div className="simu-options">
+        <div className={`simu-options${compact ? ' qz-options--grille' : ''}`}>
           {options.map((o, k) => (
             <button
               key={o.value}
@@ -474,7 +474,7 @@ function Calendly({ prenom, email }) {
 }
 
 function Resultat({ r, contact }) {
-  const spe = SPECIALITES.find((s) => s.value === r.specialite) || SPECIALITES[5]
+  const spe = SPECIALITES.find((s) => s.value === r.specialite) || SPECIALITES.find((s) => s.value === 'autre')
   const loom = LOOMS[r.specialite]
   const [rdvOuvert, setRdvOuvert] = useState(false)
 
@@ -685,7 +685,7 @@ export default function Diagnostic() {
   const { i, r, contact } = etat
   const liste = useMemo(() => etapes(r), [r])
   const id = i >= 0 ? liste[i] : 'intro'
-  const spe = SPECIALITES.find((s) => s.value === r.specialite) || SPECIALITES[5]
+  const spe = SPECIALITES.find((s) => s.value === r.specialite) || SPECIALITES.find((s) => s.value === 'autre')
   const P = r.douleur ? PERSONAS[r.douleur] : null
   const emailRef = useRef(null)
   emailRef.current = contact?.email || null
@@ -764,7 +764,7 @@ export default function Diagnostic() {
   } else if (id === 'structure') {
     ecran = cadre(<Choix titre="Quelle est **votre situation** ?" options={STRUCTURES} valeur={r.structure} onChoisir={(v) => suivant({ structure: v })} />)
   } else if (id === 'specialite') {
-    ecran = cadre(<Choix titre="Dans quelle **spécialité** formez-vous ?" options={SPECIALITES} valeur={r.specialite} onChoisir={(v) => suivant({ specialite: v })} />)
+    ecran = cadre(<Choix compact titre="Dans quelle **spécialité** formez-vous ?" options={SPECIALITES} valeur={r.specialite} onChoisir={(v) => suivant({ specialite: v })} />)
   } else if (id === 'douleur') {
     ecran = cadre(
       <Choix
