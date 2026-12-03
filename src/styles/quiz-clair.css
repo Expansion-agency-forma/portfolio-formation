@@ -271,7 +271,7 @@ body:has(.simu-page.quiz-clair) { background: #ffffff; }
 .quiz-clair .quiz-bloc > span,
 .quiz-clair .quiz-chiffre > span:last-child { color: var(--qz-gris); }
 .quiz-clair .quiz-info { color: var(--qz-texte); border-left-color: var(--qz-or); }
-.quiz-clair .quiz-prix { border-bottom-color: var(--qz-or); width: 4.4ch; text-align: right; margin-right: 0.12em; }
+.quiz-clair .quiz-prix { border-bottom-color: var(--qz-or); width: 5.4ch; text-align: right; margin-right: 0.12em; }
 .quiz-clair .quiz-chiffre {
   background: linear-gradient(180deg, #fcf7ea, #ffffff);
   border-color: var(--qz-or-trait);
@@ -358,3 +358,4 @@ body:has(.simu-page.quiz-clair) { background: #ffffff; }
 .quiz-clair .quiz-bloc > span { color: var(--qz-or-fonce); font-weight: 600; }
 .quiz-clair .quiz-bloc p, .quiz-clair .quiz-bloc small { color: var(--qz-texte); }
 .quiz-clair .quiz-resume { margin: -4px 0 0; padding: 14px 16px; border-radius: 14px; background: #f7f4ee; color: var(--qz-texte); font-size: 16px; line-height: 1.55; }
+.quiz-clair .quiz-prix:focus { outline: none; border-bottom-width: 3px; }

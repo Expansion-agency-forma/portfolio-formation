@@ -10,15 +10,12 @@ import {
   CALENDLY_QUIZ,
   COMMUNAUTE,
   CONTENU_GRATUIT,
-  CPF_TAUX_CLOSING,
   DECISION,
   DEJA_ESSAYE,
   DEPUIS,
   DOULEURS,
   ELEVES,
-  ENCART_CPF,
   FORMATIONS,
-  INFO_PRIX_HAUT,
   INVESTIR,
   LEVIER_MANQUANT,
   LOOMS,
@@ -27,7 +24,6 @@ import {
   OBJECTIFS,
   PERSONAS,
   QUESTION_OUI,
-  REPERES_PRIX,
   SPECIALITES,
   STRUCTURES,
   TEMOIGNAGES,
@@ -298,13 +294,28 @@ function TemoignageFormulaire() {
   )
 }
 
+// Curseur sur une échelle logarithmique : précis entre 100 et 1 000 €, et jusqu'à 10 000 € et plus.
+const PRIX_MIN = 97
+const PRIX_MAX = 10000
+function prixDepuisCurseur(pos) {
+  const brut = PRIX_MIN * (PRIX_MAX / PRIX_MIN) ** (pos / 1000)
+  const pas = brut < 1000 ? 10 : brut < 3000 ? 50 : 100
+  return pos <= 0 ? PRIX_MIN : Math.round(brut / pas) * pas
+}
+function curseurDepuisPrix(prix) {
+  const p = Math.min(PRIX_MAX, Math.max(PRIX_MIN, prix || PRIX_MIN))
+  return Math.round((Math.log(p / PRIX_MIN) / Math.log(PRIX_MAX / PRIX_MIN)) * 1000)
+}
+
 function PrixEnLigne({ valeur = 400, onValider }) {
   const [prix, setPrix] = useState(valeur)
-  const borne = Math.min(2000, Math.max(97, prix || 97))
+  const pos = curseurDepuisPrix(prix)
   return (
     <>
       <h2 className="simu-question__titre" tabIndex={-1}>{surligner('À quel prix aimeriez-vous vendre votre **formation en ligne** ?')}</h2>
-      <p className="simu-question__aide">C’est votre choix : il n’y a pas de bon ou de mauvais prix. Vous pourrez le changer plus tard.</p>
+      <p className="simu-question__aide">
+        C’est votre choix : il n’y a pas de bon ou de mauvais prix. Glissez le curseur ou tapez directement votre prix.
+      </p>
       <div className="simu-slider">
         <div className="simu-slider__valeur">
           <input
@@ -320,27 +331,19 @@ function PrixEnLigne({ valeur = 400, onValider }) {
         </div>
         <input
           type="range"
-          min={97}
-          max={2000}
+          min={0}
+          max={1000}
           step={1}
-          value={borne}
-          onChange={(e) => setPrix(Number(e.target.value))}
+          value={pos}
+          onChange={(e) => setPrix(prixDepuisCurseur(Number(e.target.value)))}
           aria-label="Prix en ligne"
-          style={{ '--progress': `${((borne - 97) / (2000 - 97)) * 100}%` }}
+          aria-valuetext={`${prix} €`}
+          style={{ '--progress': `${pos / 10}%` }}
         />
         <div className="simu-slider__bornes" aria-hidden="true">
           <span>97 €</span>
-          <span>2 000 €</span>
+          <span>10 000 € et +</span>
         </div>
-      </div>
-      <p className="quiz-reperes">{REPERES_PRIX}</p>
-      {prix >= 1200 && <p className="quiz-info">{INFO_PRIX_HAUT}</p>}
-      <div className="quiz-encart">
-        <strong>Le cas du CPF</strong>
-        <p>
-          {ENCART_CPF}
-          {CPF_TAUX_CLOSING ? ` Chez nos clients concernés, il atteint ${CPF_TAUX_CLOSING}.` : ''}
-        </p>
       </div>
       <div className="simu-actions">
         <button type="button" className="btn btn--primary" disabled={!prix || prix < 1} onClick={() => onValider(Math.round(prix))}>

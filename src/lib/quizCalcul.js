@@ -14,7 +14,7 @@ const centaine = (x) => Math.round(x / 100) * 100
 // Plus le prix monte, plus le taux de vente baisse (et inversement), dans des bornes raisonnables.
 export function coefficientPrix(prix) {
   const p = Math.max(1, Number(prix) || PRIX_REFERENCE)
-  return Math.min(1.6, Math.max(0.35, Math.sqrt(PRIX_REFERENCE / p)))
+  return Math.min(1.6, Math.max(0.12, Math.sqrt(PRIX_REFERENCE / p)))
 }
 
 export function horsCible(r) {
