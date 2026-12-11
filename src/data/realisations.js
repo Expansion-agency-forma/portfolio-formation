@@ -1,7 +1,31 @@
 // Extraits de formations tournées et montées par Expansion (vidéos YouTube non répertoriées).
 // type : 'pratique' = gestes filmés en situation, 'theorie' = module face caméra.
+// type 'coulisses' = vidéo des coulisses d'un tournage Expansion.
+// points (facultatif) : ce qui a été filmé, affiché sur la fiche. Sinon, points par défaut selon le type.
 // Pour ajouter un extrait : une ligne de plus, avec l'identifiant YouTube de la vidéo.
 export const REALISATIONS = [
+  {
+    id: 'PQqtxDc7v5w',
+    titre: 'Formation sourcils : brow lift, halal brows & épilation au fil',
+    secteur: 'Beauté',
+    type: 'coulisses',
+    points: [
+      'Brow lift, halal brows et épilation au fil',
+      'Théorie face caméra et gestes en pratique',
+      'Habillage : conseils et points clés à l’écran',
+    ],
+  },
+  {
+    id: 'q73My7BUyi4',
+    titre: 'Formation head spa : les coulisses du tournage',
+    secteur: 'Bien-être',
+    type: 'coulisses',
+    points: [
+      'Coulisses du tournage dans le salon',
+      'Gestes filmés sous plusieurs angles',
+      'Une formation en ligne prête à vendre',
+    ],
+  },
   { id: 'Xb462FbfVuE', titre: 'Prothésie ongulaire', secteur: 'Beauté', type: 'pratique' },
   { id: 'tXZSF4mTKMQ', titre: 'Rehaussement de cils', secteur: 'Beauté', type: 'pratique' },
   { id: 'IAHEIGquzNk', titre: 'Extensions de cils', secteur: 'Beauté', type: 'pratique' },
@@ -27,6 +51,27 @@ export const TYPES = [
   { value: 'tous', label: 'Tout voir' },
   { value: 'pratique', label: 'Pratique' },
   { value: 'theorie', label: 'Théorie' },
+  { value: 'coulisses', label: 'Coulisses' },
 ]
 
-export const LIBELLE_TYPE = { pratique: 'Pratique', theorie: 'Théorie' }
+export const LIBELLE_TYPE = { pratique: 'Pratique', theorie: 'Théorie', coulisses: 'Coulisses' }
+
+const POINTS_PAR_TYPE = {
+  pratique: [
+    'Gestes filmés en situation, sous plusieurs angles',
+    'Conseils du formateur mis en avant à l’écran',
+    'Tourné sur place, dans le centre du client',
+  ],
+  theorie: [
+    'Module face caméra, avec prompteur',
+    'Points clés affichés à l’écran',
+    'Tourné sur place, dans le centre du client',
+  ],
+  coulisses: [
+    'Les coulisses d’un tournage Expansion',
+    'Plusieurs caméras et prompteur sur place',
+    'Une formation en ligne prête à vendre',
+  ],
+}
+
+export const pointsDe = (video) => video.points || POINTS_PAR_TYPE[video.type] || POINTS_PAR_TYPE.pratique

@@ -80,7 +80,7 @@ export const SECTEURS = [
     ],
     filmesTexte:
       'Pendant le tournage, une modèle est installée comme en cabine. On filme vos mains, la zone travaillée et votre visage quand vous expliquez, sans jamais gêner votre geste. Les points clés s’affichent à l’écran au moment où vous les dites.',
-    realisations: ['prothesie', 'cils', 'rehaussement', 'browlift', 'blanchiment'],
+    realisations: ['sourcils', 'prothesie', 'cils', 'rehaussement', 'browlift', 'blanchiment'],
     faq: [
       {
         q: 'Faut-il prévoir une modèle pour le tournage ?',
@@ -143,7 +143,7 @@ export const SECTEURS = [
     ],
     filmesTexte:
       'On filme sur modèle ou sur tête d’entraînement selon la technique, avec un plan large pour la posture et des plans serrés pour le travail des mèches. Les étapes et les produits utilisés s’affichent à l’écran au bon moment.',
-    realisations: ['extensions', 'lissage', 'headspa'],
+    realisations: ['headspacoulisses', 'extensions', 'lissage', 'headspa'],
     faq: [
       {
         q: 'Peut-on tourner dans mon salon ?',

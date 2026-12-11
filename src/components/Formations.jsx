@@ -1,10 +1,13 @@
-import { useEffect, useState } from 'react'
 import { Link } from 'react-router-dom'
 import { SECTEURS } from '../data/secteurs'
+import { REALISATIONS } from '../data/realisations'
+import FicheVideo from './FicheVideo'
 import '../styles/secteur.css'
 import '../styles/realisations.css'
 
 export const FORMATIONS = [
+  { key: 'sourcils', title: 'Formation sourcils : brow lift, halal brows & épilation au fil', category: 'Beauté', youtubeId: 'PQqtxDc7v5w' },
+  { key: 'headspacoulisses', title: 'Formation head spa : les coulisses du tournage', category: 'Bien-être', youtubeId: 'q73My7BUyi4' },
   { key: 'prothesie', title: 'Prothésie ongulaire', category: 'Beauté', youtubeId: 'Xb462FbfVuE' },
   { key: 'rehaussement', title: 'Rehaussement de cils', category: 'Beauté', youtubeId: 'tXZSF4mTKMQ' },
   { key: 'headspa', title: 'Head spa', category: 'Bien-être', youtubeId: 'fSL5LHJmxrk' },
@@ -17,36 +20,11 @@ export const FORMATIONS = [
   { key: 'lissage', title: 'Lissage', category: 'Beauté', youtubeId: 'NbRyw0bayJY' },
 ]
 
-function getSlideClass(index, activeIndex, total) {
-  if (index === activeIndex) return 'carousel-slide--active'
-  let offset = index - activeIndex
-  if (offset > total / 2) offset -= total
-  if (offset < -total / 2) offset += total
-  if (offset === -1) return 'carousel-slide--prev'
-  if (offset === 1) return 'carousel-slide--next'
-  return 'carousel-slide--hidden'
-}
-
-function PlayIcon() {
-  return (
-    <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-      <path d="M8 5 L19 12 L8 19 Z" />
-    </svg>
-  )
-}
+// Sélection affichée sur l'accueil, au format « fiche formation » (voir REALISATIONS).
+const SELECTION_ACCUEIL = ['PQqtxDc7v5w', 'q73My7BUyi4', 'Xb462FbfVuE', 'NbRyw0bayJY', '-hQ9Zt9OKL8', 'f0bu068Hx-k']
 
 function Formations() {
-  const [activeIndex, setActiveIndex] = useState(0)
-  const [playingIndex, setPlayingIndex] = useState(null)
-  const total = FORMATIONS.length
-  const active = FORMATIONS[activeIndex]
-
-  useEffect(() => {
-    setPlayingIndex(null)
-  }, [activeIndex])
-
-  const goPrev = () => setActiveIndex((i) => (i - 1 + total) % total)
-  const goNext = () => setActiveIndex((i) => (i + 1) % total)
+  const selection = SELECTION_ACCUEIL.map((id) => REALISATIONS.find((r) => r.id === id)).filter(Boolean)
 
   return (
     <section id="formations" className="formations">
@@ -61,104 +39,12 @@ function Formations() {
         </p>
       </div>
 
-      <div className="formations__carousel" data-reveal="fade" style={{ '--reveal-delay': '100ms' }}>
-        <button
-          type="button"
-          className="carousel-nav carousel-nav--prev"
-          onClick={goPrev}
-          aria-label="Formation précédente"
-        >
-          <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
-            <path d="M15 6 L9 12 L15 18" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
-          </svg>
-        </button>
-
-        <div className="carousel-stage">
-          {FORMATIONS.map((f, i) => {
-            const slideClass = getSlideClass(i, activeIndex, total)
-            const isActive = i === activeIndex
-            const isPlaying = playingIndex === i
-
-            return (
-              <div
-                key={f.key}
-                className={`carousel-slide ${slideClass}`}
-                onClick={() => {
-                  if (!isActive) setActiveIndex(i)
-                }}
-                aria-current={isActive ? 'true' : undefined}
-              >
-                {isPlaying ? (
-                  <iframe
-                    className="carousel-slide__iframe"
-                    src={`https://www.youtube-nocookie.com/embed/${f.youtubeId}?autoplay=1&rel=0&modestbranding=1`}
-                    title={f.title}
-                    allow="autoplay; encrypted-media; picture-in-picture; fullscreen"
-                    allowFullScreen
-                  />
-                ) : (
-                  <>
-                    <img
-                      className="carousel-slide__thumb"
-                      src={`https://img.youtube.com/vi/${f.youtubeId}/maxresdefault.jpg`}
-                      alt={f.title}
-                      loading="lazy"
-                      onError={(e) => {
-                        if (!e.currentTarget.dataset.fallback) {
-                          e.currentTarget.dataset.fallback = '1'
-                          e.currentTarget.src = `https://img.youtube.com/vi/${f.youtubeId}/hqdefault.jpg`
-                        }
-                      }}
-                    />
-                    {isActive && (
-                      <button
-                        type="button"
-                        className="carousel-slide__play"
-                        onClick={(e) => {
-                          e.stopPropagation()
-                          setPlayingIndex(i)
-                        }}
-                        aria-label={`Lire ${f.title}`}
-                      >
-                        <PlayIcon />
-                      </button>
-                    )}
-                  </>
-                )}
-              </div>
-            )
-          })}
+      <div className="formations__grille" data-reveal="fade" style={{ '--reveal-delay': '100ms' }}>
+        <div className="real-grille">
+          {selection.map((v) => (
+            <FicheVideo key={v.id} video={v} />
+          ))}
         </div>
-
-        <button
-          type="button"
-          className="carousel-nav carousel-nav--next"
-          onClick={goNext}
-          aria-label="Formation suivante"
-        >
-          <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
-            <path d="M9 6 L15 12 L9 18" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
-          </svg>
-        </button>
-      </div>
-
-      <div className="carousel-caption" data-reveal="fade">
-        <h3 className="carousel-caption__title">{active.title}</h3>
-        <p className="carousel-caption__meta">{active.category}</p>
-      </div>
-
-      <div className="carousel-dots" role="tablist" aria-label="Sélecteur de formation" data-reveal="fade">
-        {FORMATIONS.map((f, i) => (
-          <button
-            key={f.key}
-            type="button"
-            role="tab"
-            className={`carousel-dot${i === activeIndex ? ' carousel-dot--active' : ''}`}
-            onClick={() => setActiveIndex(i)}
-            aria-label={`Voir ${f.title}`}
-            aria-selected={i === activeIndex}
-          />
-        ))}
       </div>
 
       <div className="formations__tout-voir" data-reveal="fade">

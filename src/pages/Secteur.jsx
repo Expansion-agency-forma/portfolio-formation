@@ -1,9 +1,10 @@
-import { useState } from 'react'
 import { Link } from 'react-router-dom'
 import Navbar from '../components/Navbar'
 import Cta from '../components/Cta'
 import Footer from '../components/Footer'
 import { FORMATIONS } from '../components/Formations'
+import FicheVideo from '../components/FicheVideo'
+import { REALISATIONS } from '../data/realisations'
 import { SECTEURS, METIERS } from '../data/secteurs'
 import { CALENDLY_URL } from '../seo/site'
 import '../styles/simulateur.css'
@@ -25,51 +26,19 @@ function FlecheExterne() {
   )
 }
 
-function Vignette({ formation }) {
-  const [lecture, setLecture] = useState(false)
-  return (
-    <figure className="secteur-real">
-      <div className="simu-video">
-        {lecture ? (
-          <iframe
-            className="simu-video__iframe"
-            src={`https://www.youtube-nocookie.com/embed/${formation.youtubeId}?autoplay=1&rel=0&modestbranding=1&playsinline=1`}
-            title={formation.title}
-            allow="autoplay; encrypted-media; picture-in-picture; fullscreen"
-            allowFullScreen
-          />
-        ) : (
-          <button
-            type="button"
-            className="simu-video__poster"
-            onClick={() => setLecture(true)}
-            aria-label={`Lire la vidéo : formation ${formation.title}`}
-          >
-            <img
-              src={`https://img.youtube.com/vi/${formation.youtubeId}/hqdefault.jpg`}
-              alt={`Extrait de la formation en ligne ${formation.title}`}
-              width="480"
-              height="360"
-              loading="lazy"
-              decoding="async"
-            />
-            <span className="simu-video__play" aria-hidden="true">
-              <svg viewBox="0 0 24 24" fill="currentColor">
-                <path d="M8 5 L19 12 L8 19 Z" />
-              </svg>
-            </span>
-          </button>
-        )}
-      </div>
-      <figcaption>{formation.title}</figcaption>
-    </figure>
-  )
-}
-
 function Secteur({ secteur }) {
   const realisations = secteur.realisations
     .map((cle) => FORMATIONS.find((f) => f.key === cle))
     .filter(Boolean)
+    .map(
+      (f) =>
+        REALISATIONS.find((r) => r.id === f.youtubeId) || {
+          id: f.youtubeId,
+          titre: f.title,
+          secteur: f.category,
+          type: 'pratique',
+        },
+    )
   const parent = secteur.parent ? SECTEURS.find((s) => s.slug === secteur.parent) : null
   const specialites = METIERS.filter((m) => m.parent === (parent ? parent.slug : secteur.slug) && m.slug !== secteur.slug)
   const autres = SECTEURS.filter((s) => s.slug !== secteur.slug && s.slug !== secteur.parent)
@@ -191,7 +160,7 @@ function Secteur({ secteur }) {
             </div>
             <div className="secteur-reals" data-reveal="fade">
               {realisations.map((f) => (
-                <Vignette key={f.key} formation={f} />
+                <FicheVideo key={f.id} video={f} />
               ))}
             </div>
           </section>

@@ -4,56 +4,13 @@ import Navbar from '../components/Navbar'
 import Cta from '../components/Cta'
 import AvisClients from '../components/AvisClients'
 import Footer from '../components/Footer'
-import { REALISATIONS, TYPES, LIBELLE_TYPE } from '../data/realisations'
+import FicheVideo from '../components/FicheVideo'
+import { REALISATIONS, TYPES } from '../data/realisations'
 import { CALENDLY_URL } from '../seo/site'
 import '../styles/secteur.css'
 import '../styles/realisations.css'
 
 const SECTEURS_DISPO = ['Tous', ...Array.from(new Set(REALISATIONS.map((r) => r.secteur)))]
-
-function CarteVideo({ video }) {
-  const [lecture, setLecture] = useState(false)
-
-  return (
-    <article className="real-carte">
-      <div className="real-carte__media">
-        {lecture ? (
-          <iframe
-            src={`https://www.youtube-nocookie.com/embed/${video.id}?autoplay=1&rel=0&modestbranding=1`}
-            title={video.titre}
-            allow="autoplay; encrypted-media; picture-in-picture; fullscreen"
-            allowFullScreen
-          />
-        ) : (
-          <button
-            type="button"
-            className="real-carte__lancer"
-            onClick={() => setLecture(true)}
-            aria-label={`Lire l’extrait : ${video.titre}`}
-          >
-            <img
-              src={`https://i.ytimg.com/vi/${video.id}/hqdefault.jpg`}
-              alt=""
-              loading="lazy"
-              width="480"
-              height="360"
-            />
-            <span className="real-carte__play" aria-hidden="true">
-              <svg viewBox="0 0 24 24" fill="currentColor">
-                <path d="M8 5 L19 12 L8 19 Z" />
-              </svg>
-            </span>
-          </button>
-        )}
-      </div>
-      <div className="real-carte__infos">
-        <span className={`real-carte__type real-carte__type--${video.type}`}>{LIBELLE_TYPE[video.type]}</span>
-        <h3 className="real-carte__titre">{video.titre}</h3>
-        <span className="real-carte__secteur">{video.secteur}</span>
-      </div>
-    </article>
-  )
-}
 
 function Realisations() {
   const [type, setType] = useState('tous')
@@ -68,7 +25,8 @@ function Realisations() {
   )
 
   const nbPratique = REALISATIONS.filter((r) => r.type === 'pratique').length
-  const nbTheorie = REALISATIONS.length - nbPratique
+  const nbTheorie = REALISATIONS.filter((r) => r.type === 'theorie').length
+  const nbCoulisses = REALISATIONS.filter((r) => r.type === 'coulisses').length
 
   return (
     <>
@@ -111,6 +69,11 @@ function Realisations() {
             <li>
               <strong>{nbTheorie}</strong> en théorie
             </li>
+            {nbCoulisses > 0 && (
+              <li>
+                <strong>{nbCoulisses}</strong> en coulisses
+              </li>
+            )}
           </ul>
         </section>
 
@@ -147,7 +110,7 @@ function Realisations() {
           {liste.length > 0 ? (
             <div className="real-grille">
               {liste.map((v) => (
-                <CarteVideo key={v.id} video={v} />
+                <FicheVideo key={v.id} video={v} />
               ))}
             </div>
           ) : (
