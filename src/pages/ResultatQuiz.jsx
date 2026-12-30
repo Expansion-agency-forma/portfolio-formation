@@ -104,6 +104,19 @@ export default function ResultatQuiz({ r, contact, Agenda }) {
     }
   }, [])
 
+  const [reserve, setReserve] = useState(false)
+  const merci = useRef(null)
+  useEffect(() => {
+    const ecoute = (e) => e.origin === 'https://calendly.com' && e.data?.event === 'calendly.event_scheduled' && setReserve(true)
+    window.addEventListener('message', ecoute)
+    return () => window.removeEventListener('message', ecoute)
+  }, [])
+  useEffect(() => {
+    if (!reserve) return
+    merci.current.focus({ preventScroll: true })
+    merci.current.scrollIntoView({ block: 'start' })
+  }, [reserve])
+
   const reserver = (e) => {
     e.preventDefault()
     setCharger(true)
@@ -248,9 +261,21 @@ export default function ResultatQuiz({ r, contact, Agenda }) {
         </ol>
       </section>
 
+      {reserve && (
+        <section className="rz-bloc rz-merci" ref={merci} tabIndex={-1} aria-label="Rendez-vous réservé">
+          <div>
+            <h2>C’est réservé, à très vite{contact?.prenom ? `, ${contact.prenom}` : ''} !</h2>
+            <p>Pour bien profiter de l’appel, gardez sous la main votre programme, votre prix actuel et vos questions.</p>
+          </div>
+          <a className="rz-bt" href="/">
+            Revenir sur le site
+          </a>
+        </section>
+      )}
+
       <section className="rz-agenda" id="agenda-appel" ref={agenda}>
         <div className="rz-agenda__txt">
-          <h2>Choisissez votre créneau</h2>
+          <h2>{reserve ? 'Votre rendez-vous' : 'Choisissez votre créneau'}</h2>
           <p className="rz-in">
             Un appel gratuit de 30 minutes sur votre formation{spe && spe.value !== 'autre' ? ` en ${minuscule(spe.label)}` : ''}. On a déjà vos réponses, vous n’aurez pas à tout
             répéter.
@@ -263,14 +288,20 @@ export default function ResultatQuiz({ r, contact, Agenda }) {
               </div>
             ))}
           </dl>
-          <p className="rz-refaire">
+          <p className="rz-refaire" hidden={reserve}>
             <a href="/#simulateur">Refaire la simulation</a>
           </p>
         </div>
         <div className="rz-cal">{charger ? <Agenda prenom={contact?.prenom} email={contact?.email} /> : <p className="rz-in">L’agenda se charge…</p>}</div>
       </section>
 
-      <div className={`rz-barre${barre ? ' on' : ''}`} inert={barre ? undefined : ''}>
+      {!reserve && (
+        <p className="rz-fin">
+          Vous préférez réfléchir ? <a href="/realisations">Voir nos réalisations</a>
+        </p>
+      )}
+
+      <div className={`rz-barre${barre && !reserve ? ' on' : ''}`} inert={barre && !reserve ? undefined : ''}>
         <span>{petit ? '30 minutes, sans engagement' : `${plage(q.ca)} sur 4 mois`}</span>
         <a className="rz-bt" href="#agenda-appel" onClick={reserver}>
           Réserver mon appel gratuit
