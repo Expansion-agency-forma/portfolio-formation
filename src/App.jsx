@@ -9,7 +9,6 @@ import Simulateur from './pages/Simulateur'
 import SimulateurNiche from './pages/SimulateurNiche'
 import Diagnostic from './pages/Diagnostic'
 import Simulation from './pages/Simulation'
-import Realisations from './pages/Realisations'
 import Cfa from './pages/Cfa'
 import Secteur from './pages/Secteur'
 import Ressources from './pages/Ressources'
@@ -45,9 +44,9 @@ function Head() {
   return null
 }
 
-// L'accueil et /publicite sont des pages HTML autonomes : on y va par un vrai chargement de page,
+// L'accueil, /publicite et /realisations sont des pages HTML autonomes : on y va par un vrai chargement de page,
 // sinon le bouton « retour » du navigateur changerait l'adresse sans changer la page.
-const PAGES_AUTONOMES = ['/', '/publicite']
+const PAGES_AUTONOMES = ['/', '/publicite', '/realisations']
 function ouvrirPagesAutonomes(e) {
   if (e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return
   const lien = e.target.closest?.('a[href]')
@@ -106,7 +105,7 @@ export function AppShell() {
         <Route path="/simulation" element={<Simulation />} />
         <Route path="/simulateur-toilettage" element={<SimulateurNiche key="toilettage" niche="toilettage" />} />
         <Route path="/simulateur-metiers-animaliers" element={<SimulateurNiche key="animalier" niche="animalier" />} />
-        <Route path="/realisations" element={<Realisations />} />
+        <Route path="/realisations" element={<PageStatique />} />
         <Route path="/cfa" element={<Cfa />} />
         {PAGES_FORMATION.map((s) => (
           <Route key={s.slug} path={s.path} element={<Secteur secteur={s} />} />

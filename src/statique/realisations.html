@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="fr"><head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <!--entete-->
+<!--style-accueil-->
+<style>
+.hr{position:relative;overflow:hidden;isolation:isolate;padding-top:clamp(40px,5vw,72px);padding-bottom:clamp(36px,4vw,60px);background:linear-gradient(180deg,#EFE5CF,#FFFDF9)}
+.fil{font-size:16px;color:var(--g);margin-bottom:22px}.fil a{text-underline-offset:4px}.hr h1{font-size:clamp(40px,5.1vw,76px);max-width:980px}.hr .in{max-width:720px}
+#extraits{padding-top:clamp(28px,3vw,44px)}
+.fl{display:flex;flex-wrap:wrap;gap:10px 32px;margin-bottom:clamp(24px,3vw,40px)}.fl>div{display:flex;flex-wrap:wrap;gap:8px}.fl button{min-height:46px;padding:0 18px;border-radius:999px;border:1px solid #CFC6B8;background:#fff;font:500 16px/1 'Inter Tight',Arial,sans-serif;color:var(--n);cursor:pointer}.fl button:hover{border-color:var(--orf)}.fl [aria-pressed=true]{background:var(--n);border-color:var(--n);color:#fff}
+.gr{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(32px,3.4vw,52px) 22px}.gr article{display:flex;flex-direction:column}.gr article[hidden]{display:none}
+.vi2{position:relative;aspect-ratio:16/9;border-radius:18px;overflow:hidden;background:#17130E;box-shadow:0 14px 34px rgba(50,38,12,.1)}.vi2 img,.vi2 iframe{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;border:0}
+.vi2 button{position:absolute;inset:0;border:0;padding:0;background:none;cursor:pointer;font:inherit;color:#fff}.vi2 img{transition:transform .6s}.vi2 button:hover img{transform:scale(1.03)}.vi2 button:after{content:'';position:absolute;inset:55% 0 0;background:linear-gradient(transparent,rgba(0,0,0,.6))}
+.vi2 i{position:absolute;z-index:1;left:16px;bottom:16px;width:50px;height:50px;border-radius:50%;background:#fff}.vi2 i:after{content:'';position:absolute;left:20px;top:16px;border:solid transparent;border-width:9px 0 9px 14px;border-left-color:#141112}.vi2 span{position:absolute;z-index:1;left:78px;bottom:29px;font-size:16px;line-height:24px;font-weight:500}
+.gr small{margin-top:16px;font-size:15px;color:var(--orf);font-weight:500}.gr h3{margin-top:4px;font-size:clamp(21px,1.7vw,25px)}.gr p{margin-top:8px;font-size:17px;color:var(--g)}.gr .li{align-self:flex-start;margin-top:auto;padding-top:6px;font-size:17px}
+.cache{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}#extraits{position:relative}
+.vd{color:var(--g)}
+@media(max-width:1000px){.gr{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:640px){.gr{grid-template-columns:minmax(0,1fr)}.fl{gap:14px}.fl>div{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin:0 calc(var(--m)*-1);padding:2px var(--m);max-width:100vw}.fl button{flex:none}}
+footer.pied{display:block}
+</style></head>
+<body>
+<a class="saut" href="#contenu">Aller au contenu</a>
+<header class="nav"><div><a class="logo" href="/"><i></i>Expansion</a><button type="button" class="mb" aria-label="Ouvrir le menu" aria-expanded="false" aria-controls="menu"></button><nav aria-label="Menu principal"><a href="/">Formation en ligne</a><a href="#extraits">Extraits</a><a href="#avis-clients">Avis</a><a href="/publicite">Publicité</a><a href="https://calendly.com/expansionagency/appel-decouverte-formation-en-ligne-clone">Réserver un appel</a><a class="bt" href="/#simulateur">Simuler mes ventes</a></nav></div></header>
+<nav class="mn" id="menu" aria-label="Menu mobile"><a href="/">Formation en ligne</a><a href="#extraits">Extraits</a><a href="#avis-clients">Avis</a><a href="/publicite">Publicité</a><a href="https://calendly.com/expansionagency/appel-decouverte-formation-en-ligne-clone">Réserver un appel</a><a class="bt" href="/#simulateur">Simuler mes ventes</a></nav>
+<main id="contenu"><section class="hr"><i class="lum" aria-hidden="true"></i><div class="w"><nav class="fil" aria-label="Fil d’Ariane"><a href="/">Accueil</a> / <span aria-current="page">Nos réalisations</span></nav><h1>Des formations filmées <em>dans les centres de nos clients</em></h1><p class="in">Des extraits de formations en ligne qu’on a tournées et montées. En pratique, on filme les gestes de près. En théorie, le formateur explique face caméra.</p></div></section>
+<section id="extraits" aria-label="Extraits de formations"><div class="w"><!--extraits--></div></section>
+<section class="tem" id="avis-clients"><div class="w"><div class="mi"><h2>Ce qu’elles disent du tournage</h2><p class="in">Elles racontent elles-mêmes comment ça s’est passé. Lancez la vidéo, elle se lit ici.</p></div>
+<div class="tv"><figure class="a"><div class="cad2"><video preload="none" playsinline poster="/m/p_melanie.jpg" src="/m/t_melanie.mp4"></video><button type="button" aria-label="Lire le témoignage de Mélanie, 2 minutes 30"><i></i><span>2 min 30</span></button></div><figcaption><b>Mélanie, L’Atypique Headspa</b>Soins du cheveu et head spa. Quatre formations filmées en deux jours, racontées avant et après le tournage.</figcaption></figure><figure class="b"><div class="cad2"><video preload="none" playsinline poster="/m/p_johanna.jpg" src="/m/t_johanna.mp4"></video><button type="button" aria-label="Lire le témoignage de Johanna, 1 minute 14"><i></i><span>1 min 14</span></button></div><figcaption><b>Johanna, Beauty Mood</b>Organisme de formation en onglerie, à Beaumont-lès-Valence. On lui demandait sa formation de loin. Son conseil : « Il faut se faire confiance et il faut se lancer. »</figcaption></figure><figure class="c"><div class="cad2"><video preload="none" playsinline poster="/m/p_nadia.jpg" src="/m/t_nadia.mp4"></video><button type="button" aria-label="Lire le témoignage de Nadia, 32 secondes"><i></i><span>32 s</span></button></div><figcaption><b>Nadia, NDA Beauty</b>Formation en prothésie ongulaire. Elle parle juste après sa dernière prise.</figcaption></figure></div></div></section>
+<section class="fin" id="appel"><i class="lum" aria-hidden="true"></i><div class="w"><h2>Et la vôtre, on la filme ?</h2><div class="ch2"><div><h3>Je me renseigne</h3><p>Trois questions pour simuler combien votre formation pourrait générer en ligne.</p><a class="bt" href="/#simulateur">Simuler mes ventes</a></div><div><h3>J’ai déjà un projet</h3><p>30 minutes avec nous : votre programme, les jours de tournage à prévoir et une idée du budget. Sans engagement.</p><a class="bt cl" href="https://calendly.com/expansionagency/appel-decouverte-formation-en-ligne-clone" target="_blank" rel="noopener">Réserver un appel</a></div></div></div></section>
+</main>
+<footer class="pied"><!--metiers--><nav aria-label="Pages du site"><a href="/publicite">Publicité</a><a href="/">Formation en ligne</a><a href="/diagnostic">Combien rapporte ma formation en ligne ?</a><a href="/simulation">Simulation détaillée</a><a href="/creer-formation-en-ligne/esthetique-beaute">Esthétique et beauté</a><a href="/creer-formation-en-ligne/coiffure">Coiffure</a><a href="/creer-formation-en-ligne/vtc-taxi">VTC et taxi</a><a href="/creer-formation-en-ligne/metiers-techniques">Métiers techniques</a><a href="/cfa">CFA</a><a href="/ressources">Ressources</a></nav><nav aria-label="Informations légales"><span>© 2026 Expansion Agency</span><a href="/mentions-legales">Mentions légales</a><a href="/confidentialite">Confidentialité</a><a href="/cgv">CGV</a><button type="button" data-cookies>Gérer les cookies</button></nav></footer>
+<script>{
+const $=s=>document.querySelector(s),A=s=>[...document.querySelectorAll(s)];
+/* menu mobile */
+const b=$('.mb'),m=$('.mn'),reste=A('main,footer,.bas');
+const ouvre=o=>{b.setAttribute('aria-expanded',o);b.setAttribute('aria-label',o?'Fermer le menu':'Ouvrir le menu');m.classList.toggle('on',o);document.documentElement.style.overflow=o?'hidden':'';reste.forEach(x=>x.inert=o)};
+b.onclick=()=>ouvre(b.getAttribute('aria-expanded')!='true');A('.mn a').forEach(a=>a.addEventListener('click',()=>ouvre(false)));addEventListener('keydown',x=>{if(x.key=='Escape'&&m.classList.contains('on')){ouvre(false);b.focus()}});matchMedia('(min-width:901px)').addEventListener('change',()=>ouvre(false));
+
+/* une seule vidéo à la fois */
+const arret=()=>{A('.vi2 iframe').forEach(f=>{const v=f.parentNode;f.remove();v.firstElementChild.hidden=false});A('.cad2 video').forEach(v=>v.pause())};
+A('.vi2 button').forEach(b=>b.onclick=()=>{arret();const f=document.createElement('iframe');f.src='https://www.youtube-nocookie.com/embed/'+b.dataset.v+'?autoplay=1&rel=0&playsinline=1'+(b.dataset.p||'');f.title=b.getAttribute('aria-label');f.allow='autoplay; encrypted-media; picture-in-picture; fullscreen';f.allowFullscreen=true;b.hidden=true;b.parentNode.append(f);f.focus()});
+A('.cad2').forEach(c=>{const v=c.firstElementChild;c.lastElementChild.onclick=()=>{arret();c.classList.add('lu');v.controls=true;v.play().catch(()=>{});v.focus()};v.onended=()=>{c.classList.remove('lu');v.controls=false;v.load()}});
+/* filtres */
+const ch={t:'',s:''},vide=$('.vd');
+A('.fl button').forEach(b=>b.onclick=()=>{const k=b.dataset.k;ch[k]=b.dataset.x;A('.fl [data-k='+k+']').forEach(o=>o.setAttribute('aria-pressed',o==b));let n=0;arret();A('.gr article').forEach(a=>{a.hidden=!!(ch.t&&a.dataset.t!=ch.t||ch.s&&a.dataset.s!=ch.s);n+=!a.hidden});vide.hidden=n>0});
+}</script>
+<!--mesure-->
+</body></html>

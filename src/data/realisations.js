@@ -1,50 +1,23 @@
 // Extraits de formations tournées et montées par Expansion (vidéos YouTube non répertoriées).
-// type : 'pratique' = gestes filmés en situation, 'theorie' = module face caméra.
-// type 'coulisses' = vidéo des coulisses d'un tournage Expansion.
-// points (facultatif) : ce qui a été filmé, affiché sur la fiche. Sinon, points par défaut selon le type.
-// Pour ajouter un extrait : une ligne de plus, avec l'identifiant YouTube de la vidéo.
+// type : 'pratique' = gestes filmés en situation, 'theorie' = module face caméra, 'coulisses' = images de tournage.
+// image : fichier de public/m/r (960 × 540). debut / fin (secondes) : ne montrer qu'un passage d'une vidéo longue.
+// Ne mettre ici que des extraits, jamais un cours complet. Cette liste remplit la page /realisations.
 export const REALISATIONS = [
-  {
-    id: 'PQqtxDc7v5w',
-    titre: 'Formation sourcils : brow lift, halal brows & épilation au fil',
-    secteur: 'Beauté',
-    type: 'coulisses',
-    points: [
-      'Brow lift, halal brows et épilation au fil',
-      'Théorie face caméra et gestes en pratique',
-      'Habillage : conseils et points clés à l’écran',
-    ],
-  },
-  {
-    id: 'q73My7BUyi4',
-    titre: 'Formation head spa : les coulisses du tournage',
-    secteur: 'Bien-être',
-    type: 'coulisses',
-    points: [
-      'Coulisses du tournage dans le salon',
-      'Gestes filmés sous plusieurs angles',
-      'Une formation en ligne prête à vendre',
-    ],
-  },
-  { id: 'Xb462FbfVuE', titre: 'Prothésie ongulaire', secteur: 'Beauté', type: 'pratique' },
-  { id: 'tXZSF4mTKMQ', titre: 'Rehaussement de cils', secteur: 'Beauté', type: 'pratique' },
-  { id: 'IAHEIGquzNk', titre: 'Extensions de cils', secteur: 'Beauté', type: 'pratique' },
-  { id: 'RguqLvvj8BY', titre: 'Browlift', secteur: 'Beauté', type: 'pratique' },
-  { id: 'NbRyw0bayJY', titre: 'Lissage', secteur: 'Coiffure', type: 'pratique' },
-  { id: 'fSL5LHJmxrk', titre: 'Head spa', secteur: 'Bien-être', type: 'pratique' },
-  { id: '-hQ9Zt9OKL8', titre: 'Remplacement de pare-brise', secteur: 'Automobile', type: 'pratique' },
-  { id: 'MA0ZBbgJJrA', titre: 'Extensions de cils : la pose', secteur: 'Beauté', type: 'pratique' },
-  { id: 'hjY2-OmpSY4', titre: 'Entraînement au tracé sur support', secteur: 'Beauté', type: 'pratique' },
-  { id: 'HXZaxVdcPPI', titre: 'Extensions de cils : séance complète', secteur: 'Beauté', type: 'pratique' },
-  { id: 'f0bu068Hx-k', titre: 'Blanchiment dentaire', secteur: 'Santé', type: 'theorie' },
-  { id: '8womN1-nUWs', titre: 'Extensions de cheveux', secteur: 'Coiffure', type: 'theorie' },
-  { id: 'FWXRC72DbnU', titre: 'Magasin de pièces auto', secteur: 'Automobile', type: 'theorie' },
-  { id: 'nxySrdVvxTw', titre: 'Tatouage éphémère : introduction', secteur: 'Beauté', type: 'theorie' },
-  { id: 'Gq7jg2S1s38', titre: 'Tatouage éphémère : peau et sécurité', secteur: 'Beauté', type: 'theorie' },
-  { id: 'CN0Rx9H9mK0', titre: 'Tatouage éphémère : fixer ses tarifs', secteur: 'Beauté', type: 'theorie' },
-  { id: 'NpkzggEwxHM', titre: 'Tatouage éphémère : se lancer après la formation', secteur: 'Beauté', type: 'theorie' },
-  { id: 'H7TrFtPshEw', titre: 'Extensions de cils : le matériel', secteur: 'Beauté', type: 'theorie' },
-  { id: '6E4vsKAzjKA', titre: 'Présentation de la formatrice', secteur: 'Beauté', type: 'theorie' },
+  { id: 'q73My7BUyi4', image: 'headspa', titre: 'Le head spa, en coulisses', secteur: 'Bien-être', type: 'coulisses', duree: '43 s', iso: 'PT43S', date: '2026-12-02', texte: 'Des images d’une formation head spa japonais et coréen, filmée dans le salon.' },
+  { id: 'PQqtxDc7v5w', image: 'sourcils', titre: 'Brow lift, halal brows et épilation au fil', secteur: 'Beauté', type: 'coulisses', duree: '2 min 28', iso: 'PT2M28S', date: '2026-12-01', texte: 'La théorie face caméra, puis les gestes filmés de près.' },
+  { id: 'NbRyw0bayJY', image: 'lissage', titre: 'Le lissage', secteur: 'Coiffure', type: 'pratique', duree: '1 min 24', iso: 'PT1M24S', date: '2026-05-26', texte: 'Le brushing et le passage du fer, filmés sous plusieurs angles.' },
+  { id: '-hQ9Zt9OKL8', image: 'parebrise', titre: 'Le remplacement de pare-brise', secteur: 'Automobile', type: 'pratique', duree: '31 s', iso: 'PT31S', date: '2026-04-21', texte: 'La pose filmée à l’atelier, avec les deux techniciens.' },
+  { id: 'Xb462FbfVuE', image: 'onglerie', titre: 'La prothésie ongulaire', secteur: 'Beauté', type: 'pratique', duree: '1 min 36', iso: 'PT1M36S', date: '2026-04-21', texte: 'Chaque étape du baby boomer en gros plan, avec les consignes à l’écran.' },
+  { id: 'IAHEIGquzNk', image: 'cils', titre: 'Les extensions de cils', secteur: 'Beauté', type: 'pratique', duree: '1 min 58', iso: 'PT1M58S', date: '2026-04-23', texte: 'La pose filmée de très près, cil par cil.' },
+  { id: '8womN1-nUWs', image: 'extensions-cheveux', titre: 'Les extensions de cheveux', secteur: 'Coiffure', type: 'theorie', duree: '48 s', iso: 'PT48S', date: '2026-05-26', texte: 'La formatrice explique face caméra, puis montre la matière.' },
+  { id: 'nxySrdVvxTw', image: 'tatouage', titre: 'Le tatouage éphémère : introduction', secteur: 'Beauté', type: 'theorie', duree: '1 min 19', iso: 'PT1M19S', date: '2026-03-24', texte: 'Le premier module, où la formatrice présente son métier.' },
+  { id: 'MA0ZBbgJJrA', image: 'cils-pose', titre: 'Les extensions de cils : la pose', secteur: 'Beauté', type: 'pratique', duree: '1 min 24', iso: 'PT1M24S', date: '2026-04-21', texte: 'La formatrice montre son matériel et ses gestes sur modèle.' },
+  { id: 'FWXRC72DbnU', image: 'pieces-auto', titre: 'Le magasin de pièces auto', secteur: 'Automobile', type: 'theorie', duree: '37 s', iso: 'PT37S', date: '2026-04-21', texte: 'Un module pour apprendre à organiser son magasin.' },
+  { id: 'hjY2-OmpSY4', image: 'trace', titre: 'Le tatouage éphémère : s’entraîner au tracé', secteur: 'Beauté', type: 'pratique', duree: '1 min', iso: 'PT1M', date: '2026-03-24', texte: 'Un passage du module où l’élève s’exerce sur papier.', debut: 590, fin: 650 },
+  { id: 'f0bu068Hx-k', image: 'blanchiment', titre: 'Le blanchiment dentaire', secteur: 'Santé', type: 'theorie', duree: '15 s', iso: 'PT15S', date: '2026-04-21', texte: 'Les points clés s’affichent pendant que la formatrice parle.' },
+  { id: 'Gq7jg2S1s38', image: 'peau', titre: 'Le tatouage éphémère : peau et sécurité', secteur: 'Beauté', type: 'theorie', duree: '1 min 03', iso: 'PT1M3S', date: '2026-03-24', texte: 'Le cours sur la peau, avec des photos au bon moment.' },
+  { id: 'CN0Rx9H9mK0', image: 'tarifs', titre: 'Le tatouage éphémère : fixer ses tarifs', secteur: 'Beauté', type: 'theorie', duree: '1 min 14', iso: 'PT1M14S', date: '2026-03-24', texte: 'Un module face caméra pour aider l’élève à fixer ses prix.' },
+  { id: 'NpkzggEwxHM', image: 'se-lancer', titre: 'Le tatouage éphémère : se lancer', secteur: 'Beauté', type: 'theorie', duree: '1 min 10', iso: 'PT1M10S', date: '2026-03-24', texte: 'Le dernier module, pour trouver ses premières clientes.' },
 ]
 
 export const TYPES = [

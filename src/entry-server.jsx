@@ -6,6 +6,7 @@ import { AppShell } from './App.jsx'
 import { headHtml } from './seo/head.js'
 import { PAGES, PAGE_404 } from './seo/routes.js'
 
+export { REALISATIONS, TYPES, LIBELLE_TYPE } from './data/realisations.js'
 export { PAGES, PAGE_404, headHtml }
 
 export function render(url) {

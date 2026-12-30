@@ -10,7 +10,7 @@ const SITE_URL = 'https://www.expansion-agency.com'
 
 const template = fs.readFileSync(path.join(dist, 'index.html'), 'utf8')
 const serveur = path.join(racine, 'dist-ssr', 'entry-server.js')
-const { render, headHtml, PAGES, PAGE_404 } = await import(pathToFileURL(serveur).href)
+const { render, headHtml, PAGES, PAGE_404, REALISATIONS, TYPES, LIBELLE_TYPE } = await import(pathToFileURL(serveur).href)
 
 const ZONE_HEAD = /<!--app-head-->[\s\S]*?<!--\/app-head-->/
 const ZONE_APP = '<div id="root" data-hydrate="non"><!--app-html--></div>'
@@ -25,7 +25,7 @@ function fichierPour(chemin) {
 }
 
 // Pages autonomes : HTML écrit à la main, avec le même <head> SEO et la même mesure d'audience.
-const STATIQUES = { '/': 'accueil.html', '/publicite': 'publicite.html' }
+const STATIQUES = { '/': 'accueil.html', '/publicite': 'publicite.html', '/realisations': 'realisations.html' }
 const manifeste = JSON.parse(fs.readFileSync(path.join(dist, '.vite', 'manifest.json'), 'utf8'))
 fs.rmSync(path.join(dist, '.vite'), { recursive: true })
 
@@ -62,6 +62,38 @@ const VIDEOS = [
 const lienMetier = (p) => `<a href="${p.path}">${p.fil.replace(/&/g, '&amp;')}</a>`
 const METIERS_HTML = `<h2>Créer sa formation en ligne en…</h2><nav class="mt" aria-label="Créer sa formation en ligne par métier">${PAGES.filter((p) => p.secteur && p.filParent).map(lienMetier).join('')}</nav>`
 
+// Page /realisations : cartes et filtres tirés de src/data/realisations.js.
+const sur = (t) => t.replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;')
+const RESERVER = 'https://calendly.com/expansionagency/appel-decouverte-formation-en-ligne-clone'
+const passage = (r) => (r.fin ? `&start=${r.debut}&end=${r.fin}` : '')
+function extraitsHtml() {
+  const bouton = (cle, valeur, nom) =>
+    `<button type="button" data-k="${cle}" data-x="${valeur}" aria-pressed="${!valeur}">${nom}</button>`
+  const formats = TYPES.map((t) => bouton('t', t.value === 'tous' ? '' : t.value, t.label)).join('')
+  const secteurs = ['', ...new Set(REALISATIONS.map((r) => r.secteur))].map((s) => bouton('s', s, s || 'Tous les métiers')).join('')
+  const cartes = REALISATIONS.map(
+    (r, i) =>
+      `<article data-t="${r.type}" data-s="${r.secteur}"><div class="vi2"><button type="button" data-v="${r.id}"${r.fin ? ` data-p="${sur(passage(r))}"` : ''} aria-label="Lire l’extrait : ${sur(r.titre)}"><img src="/m/r/${r.image}.jpg" alt="Extrait de la formation en ligne : ${sur(r.titre)}" width="960" height="540"${i > 2 ? ' loading="lazy"' : ''} decoding="async"><i></i><span>${r.duree}</span></button></div><small>${r.secteur} · ${LIBELLE_TYPE[r.type]}</small><h3>${sur(r.titre)}</h3><p>${sur(r.texte)}</p><a class="li" href="${RESERVER}" target="_blank" rel="noopener">Créer la mienne</a></article>`,
+  ).join('\n')
+  return `<div class="fl"><div role="group" aria-label="Format">${formats}</div><div role="group" aria-label="Métier">${secteurs}</div></div><h2 class="cache">Extraits de formations en ligne</h2><div class="gr">${cartes}</div><p class="vd" hidden>Pas encore d’extrait pour ce choix. Essayez un autre métier.</p>`
+}
+const VIDEOS_REALISATIONS = REALISATIONS.map((r) => ({
+  '@type': 'VideoObject',
+  '@id': `${SITE_URL}/realisations#video-${r.image}`,
+  name: `Extrait de formation en ligne : ${r.titre}`,
+  description: r.texte,
+  duration: r.iso,
+  uploadDate: `${r.date}T12:00:00+01:00`,
+  thumbnailUrl: `${SITE_URL}/m/r/${r.image}.jpg`,
+  embedUrl: `https://www.youtube-nocookie.com/embed/${r.id}${r.fin ? `?start=${r.debut}&end=${r.fin}` : ''}`,
+  inLanguage: 'fr-FR',
+  publisher: { '@id': `${SITE_URL}/#organisation` },
+}))
+const STYLE_ACCUEIL = fs
+  .readFileSync(path.join(racine, 'src', 'statique', 'accueil.html'), 'utf8')
+  .match(/<style[\s\S]*?<\/style>/g)
+  .join('\n')
+
 const texte = (html) =>
   html.replace(/<[^>]+>/g, ' ').replace(/&nbsp;|\u00a0/g, ' ').replace(/&amp;/g, '&').replace(/\s+/g, ' ').trim()
 
@@ -71,10 +103,12 @@ function pageStatique(chemin) {
   const questions = [...source.matchAll(/<details name="faq"[^>]*><summary>([\s\S]*?)<\/summary>([\s\S]*?)<\/details>/g)].map(
     ([, q, a]) => ({ '@type': 'Question', name: texte(q), acceptedAnswer: { '@type': 'Answer', text: texte(a) } }),
   )
-  if (!questions.length) throw new Error(`${STATIQUES[chemin]} : aucune question trouvée`)
   const tete = headHtml(chemin).replace(/(<script type="application\/ld\+json"[^>]*>)([\s\S]*?)(<\/script>)/, (_, a, json, b) => {
     const d = JSON.parse(json)
-    d['@graph'].find((n) => n['@type'] === 'FAQPage').mainEntity = questions
+    const faq = d['@graph'].find((n) => n['@type'] === 'FAQPage')
+    if (faq && !questions.length) throw new Error(`${STATIQUES[chemin]} : aucune question trouvée`)
+    if (faq) faq.mainEntity = questions
+    if (chemin === '/realisations') d['@graph'].push(...VIDEOS_REALISATIONS)
     if (chemin === '/') d['@graph'].push(...VIDEOS)
     return a + JSON.stringify(d).replace(/</g, '\\u003c') + b
   })
@@ -84,6 +118,8 @@ function pageStatique(chemin) {
   const script = `<script type="module" src="/${manifeste['src/statique/mesure.jsx'].file}"></script>`
   return source
     .replace('<!--entete-->', () => [communs, '<meta name="theme-color" content="#fbf6ea" />', tete, polices, styles].join('\n    '))
+    .replace('<!--style-accueil-->', () => STYLE_ACCUEIL)
+    .replace('<!--extraits-->', extraitsHtml)
     .replace('<!--metiers-->', () => METIERS_HTML)
     .replace('<!--mesure-->', () => script)
 }
