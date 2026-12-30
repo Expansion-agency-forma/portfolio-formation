@@ -683,6 +683,8 @@ export function QuizResultat() {
   useEffect(() => {
     // Profil sans proposition d'appel : le bouton du bas de page n'a pas d'agenda où mener.
     if (!document.querySelector('#agenda-appel')) return document.querySelector('a[href="#agenda-appel"]')?.remove()
+    // Les témoignages sont déjà en haut du résultat.
+    document.querySelector('.tem')?.remove()
     // Simulation faite : le bouton du menu mène à l'appel, plus au quiz.
     document.querySelectorAll('header a.bt, .mn a.bt').forEach((a) => {
       a.textContent = 'Réserver mon appel'

@@ -15,6 +15,40 @@ const APPEL = [
   ['Vos premières ventes', 'À qui la proposer en premier, et comment.'],
 ]
 
+const AVIS = [
+  { cle: 'melanie', nom: 'Mélanie, L’Atypique Headspa', texte: 'Quatre formations filmées en deux jours.', duree: '2 min 30' },
+  { cle: 'nadia', nom: 'Nadia, NDA Beauty', texte: 'Juste après sa dernière prise.', duree: '32 s' },
+  { cle: 'johanna', nom: 'Johanna, Beauty Mood', texte: '« Il faut se faire confiance et il faut se lancer. »', duree: '1 min 14' },
+]
+
+function Avis({ a }) {
+  const video = useRef(null)
+  const [lu, setLu] = useState(false)
+  const lire = () => {
+    document.querySelectorAll('video').forEach((v) => v.pause())
+    setLu(true)
+    video.current.play().catch(() => {})
+    video.current.focus()
+  }
+  return (
+    <figure className={lu ? 'lu' : ''}>
+      <div>
+        <video ref={video} className={`rz-v-${a.cle}`} preload="none" playsInline controls={lu} poster={`/m/p_${a.cle}.jpg`} src={`/m/t_${a.cle}.mp4`} onEnded={() => { setLu(false); video.current.load() }} />
+        {!lu && (
+          <button type="button" onClick={lire} aria-label={`Lire le témoignage de ${a.nom}, ${a.duree}`}>
+            <i aria-hidden="true" />
+            <span>{a.duree}</span>
+          </button>
+        )}
+      </div>
+      <figcaption>
+        <b>{a.nom}</b>
+        {a.texte}
+      </figcaption>
+    </figure>
+  )
+}
+
 function leviers(r, res) {
   const actuel = quatreMois(res).ca[1]
   const essai = (patch) => {
@@ -83,6 +117,8 @@ export default function ResultatQuiz({ r, contact, Agenda }) {
   const spe = SPECIALITES.find((s) => s.value === r.specialite)
   const { principal } = scorePersonas(r)
   const P = PERSONAS[principal]
+  // Onglerie et cils : Nadia en premier ; les autres métiers : Mélanie.
+  const avis = ['onglerie', 'cils'].includes(r.specialite) ? [AVIS[1], AVIS[0], AVIS[2]] : AVIS
   const douleur = DOULEURS.find((d) => d.value === r.douleur)
   const semaine = Math.ceil(res.ventesMoisObjectif / 4.33)
   const s = (n) => (n > 1 ? 's' : '')
@@ -139,6 +175,15 @@ export default function ResultatQuiz({ r, contact, Agenda }) {
           <p className="rz-appel__bas">Sans engagement. Si votre projet ne s’y prête pas, on vous le dit.</p>
         </div>
       </div>
+
+      <section className="rz-bloc rz-avis" id="avis-clients">
+        <h2>Elles l’ont fait avant vous</h2>
+        <div>
+          {avis.map((a) => (
+            <Avis key={a.cle} a={a} />
+          ))}
+        </div>
+      </section>
 
       <section className="rz-bloc">
         <h2>Et vous pouvez aller beaucoup plus loin</h2>
@@ -218,6 +263,9 @@ export default function ResultatQuiz({ r, contact, Agenda }) {
               </div>
             ))}
           </dl>
+          <p className="rz-refaire">
+            <a href="/#simulateur">Refaire la simulation</a>
+          </p>
         </div>
         <div className="rz-cal">{charger ? <Agenda prenom={contact?.prenom} email={contact?.email} /> : <p className="rz-in">L’agenda se charge…</p>}</div>
       </section>

@@ -26,6 +26,19 @@
 
 .rz section { padding: 0; background: none; }
 .rz .rz-bloc { width: auto; max-width: none; margin: clamp(60px, 6.4vw, 100px) 0 0; }
+.rz .rz-avis { scroll-margin-top: 90px; }
+.rz-avis > div { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; margin-top: 28px; }
+.rz-avis figure { margin: 0; }
+.rz-avis figure > div { position: relative; aspect-ratio: 4 / 3; border-radius: 22px; overflow: hidden; background: #17130e; }
+.rz-avis video { display: block; width: 100%; height: 100%; object-fit: cover; object-position: 50% 30%; }
+.rz-avis .lu video { object-fit: contain; }
+.rz-avis button { position: absolute; inset: 0; display: flex; align-items: flex-end; gap: 12px; width: 100%; padding: 18px; border: 0; background: linear-gradient(transparent 45%, rgba(23, 19, 14, .62)); color: #fff; font: 500 17px 'Inter Tight', Arial, sans-serif; cursor: pointer; }
+.rz-avis button i { flex: none; display: grid; place-items: center; width: 54px; height: 54px; border-radius: 50%; background: #fffdf9; }
+.rz-avis button i::before { content: ''; margin-left: 4px; border: solid transparent; border-width: 9px 0 9px 15px; border-left-color: #17130e; }
+.rz-avis button span { line-height: 54px; }
+.rz-avis button:focus-visible { outline: 3px solid #e3c573; outline-offset: -5px; border-radius: 22px; }
+.rz-avis figcaption { margin-top: 12px; color: var(--gris); }
+.rz-avis b { display: block; font-size: 18px; font-weight: 600; color: var(--encre); }
 .rz-leviers { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; margin-top: 32px; }
 .rz-leviers > div { display: flex; flex-direction: column; gap: 10px; padding: 26px; border: 1px solid var(--trait); border-radius: 22px; background: #fff; }
 .rz-leviers p { color: var(--gris); }
@@ -67,9 +80,14 @@
   .rz h1 strong { font-size: clamp(42px, 13.4vw, 60px); white-space: nowrap; }
   .rz-sous, .rz-in, .rz-vous > div p { font-size: 18px; }
   .rz-agenda dl { display: none; }
+  .rz-avis > div { grid-auto-flow: column; grid-template-columns: none; grid-auto-columns: 84%; gap: 14px; margin-inline: -20px; padding-inline: 20px; overflow-x: auto; scroll-snap-type: x mandatory; scroll-padding-inline: 20px; scrollbar-width: none; }
+  .rz-avis figure { scroll-snap-align: start; }
   .rz-barre span { display: none; }
   .rz-barre .rz-bt { flex: 1; }
 }
 @media (prefers-reduced-motion: reduce) { .rz-barre, .rz-bt { transition: none; } }
 #resultat .quiz-resultat { max-width: 900px; }
 .rz .simu-calendly__secours a { color: #8c6212; }
+.rz .rz-refaire { margin-top: 22px; }
+.rz-refaire a { color: var(--gris); text-underline-offset: 4px; }
+.rz-avis .rz-v-johanna { object-position: 50% 62%; }
