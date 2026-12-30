@@ -13,10 +13,14 @@
 .vi2{position:relative;aspect-ratio:16/9;border-radius:18px;overflow:hidden;background:#17130E;box-shadow:0 14px 34px rgba(50,38,12,.1)}.vi2 img,.vi2 iframe{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;border:0}
 .vi2 button{position:absolute;inset:0;border:0;padding:0;background:none;cursor:pointer;font:inherit;color:#fff}.vi2 img{transition:transform .6s}.vi2 button:hover img{transform:scale(1.03)}.vi2 button:after{content:'';position:absolute;inset:55% 0 0;background:linear-gradient(transparent,rgba(0,0,0,.6))}
 .vi2 i{position:absolute;z-index:1;left:16px;bottom:16px;width:50px;height:50px;border-radius:50%;background:#fff}.vi2 i:after{content:'';position:absolute;left:20px;top:16px;border:solid transparent;border-width:9px 0 9px 14px;border-left-color:#141112}.vi2 span{position:absolute;z-index:1;left:78px;bottom:29px;font-size:16px;line-height:24px;font-weight:500}
+.gg{grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(36px,4vw,60px) 24px}.gg article:first-child{grid-column:1/-1}.gg article:first-child .vi2{aspect-ratio:2/1}.gg article:first-child h3{font-size:clamp(24px,2.4vw,36px)}
+.vi2 .ap{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .5s,transform .6s}.vi2 .ap.on{opacity:1}.vi2 button:hover .ap{transform:scale(1.03)}
+.suite{margin-top:clamp(64px,7vw,110px)}.suite h2{margin-bottom:clamp(24px,3vw,40px)}
+.lv .cr iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
 .gr small{margin-top:16px;font-size:15px;color:var(--orf);font-weight:500}.gr h3{margin-top:4px;font-size:clamp(21px,1.7vw,25px)}.gr p{margin-top:8px;font-size:17px;color:var(--g)}.gr .li{align-self:flex-start;margin-top:auto;padding-top:6px;font-size:17px}
 .cache{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}#extraits{position:relative}
 .vd{color:var(--g)}
-@media(max-width:1000px){.gr{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:640px){.gr{grid-template-columns:minmax(0,1fr)}.fl{gap:14px}.fl>div{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin:0 calc(var(--m)*-1);padding:2px var(--m);max-width:100vw}.fl button{flex:none}}
+@media(max-width:1000px){.gr{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:640px){.gr{grid-template-columns:minmax(0,1fr)}.gg article:first-child .vi2{aspect-ratio:16/9}.fl{gap:14px}.fl>div{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin:0 calc(var(--m)*-1);padding:2px var(--m);max-width:100vw}.fl button{flex:none}}
 footer.pied{display:block}
 </style></head>
 <body>
@@ -29,6 +33,7 @@ footer.pied{display:block}
 <div class="tv"><figure class="a"><div class="cad2"><video preload="none" playsinline poster="/m/p_melanie.jpg" src="/m/t_melanie.mp4"></video><button type="button" aria-label="Lire le témoignage de Mélanie, 2 minutes 30"><i></i><span>2 min 30</span></button></div><figcaption><b>Mélanie, L’Atypique Headspa</b>Soins du cheveu et head spa. Quatre formations filmées en deux jours, racontées avant et après le tournage.</figcaption></figure><figure class="b"><div class="cad2"><video preload="none" playsinline poster="/m/p_johanna.jpg" src="/m/t_johanna.mp4"></video><button type="button" aria-label="Lire le témoignage de Johanna, 1 minute 14"><i></i><span>1 min 14</span></button></div><figcaption><b>Johanna, Beauty Mood</b>Organisme de formation en onglerie, à Beaumont-lès-Valence. On lui demandait sa formation de loin. Son conseil : « Il faut se faire confiance et il faut se lancer. »</figcaption></figure><figure class="c"><div class="cad2"><video preload="none" playsinline poster="/m/p_nadia.jpg" src="/m/t_nadia.mp4"></video><button type="button" aria-label="Lire le témoignage de Nadia, 32 secondes"><i></i><span>32 s</span></button></div><figcaption><b>Nadia, NDA Beauty</b>Formation en prothésie ongulaire. Elle parle juste après sa dernière prise.</figcaption></figure></div></div></section>
 <section class="fin" id="appel"><i class="lum" aria-hidden="true"></i><div class="w"><h2>Et la vôtre, on la filme ?</h2><div class="ch2"><div><h3>Je me renseigne</h3><p>Trois questions pour simuler combien votre formation pourrait générer en ligne.</p><a class="bt" href="/#simulateur">Simuler mes ventes</a></div><div><h3>J’ai déjà un projet</h3><p>30 minutes avec nous : votre programme, les jours de tournage à prévoir et une idée du budget. Sans engagement.</p><a class="bt cl" href="https://calendly.com/expansionagency/appel-decouverte-formation-en-ligne-clone" target="_blank" rel="noopener">Réserver un appel</a></div></div></div></section>
 </main>
+<dialog class="lv" aria-label="Lecteur vidéo"><div class="lt"><p></p><button type="button" class="fe" aria-label="Fermer la vidéo">Fermer</button></div><div class="cr"></div><div class="lb"><div><button type="button" class="pr2" aria-label="Vidéo précédente">←<span>&nbsp;Précédente</span></button><button type="button" class="su" aria-label="Vidéo suivante"><span>Suivante&nbsp;</span>→</button></div><a class="bt" href="https://calendly.com/expansionagency/appel-decouverte-formation-en-ligne-clone" target="_blank" rel="noopener">Créer la mienne</a></div></dialog>
 <footer class="pied"><!--metiers--><nav aria-label="Pages du site"><a href="/publicite">Publicité</a><a href="/">Formation en ligne</a><a href="/diagnostic">Combien rapporte ma formation en ligne ?</a><a href="/simulation">Simulation détaillée</a><a href="/creer-formation-en-ligne/esthetique-beaute">Esthétique et beauté</a><a href="/creer-formation-en-ligne/coiffure">Coiffure</a><a href="/creer-formation-en-ligne/vtc-taxi">VTC et taxi</a><a href="/creer-formation-en-ligne/metiers-techniques">Métiers techniques</a><a href="/cfa">CFA</a><a href="/ressources">Ressources</a></nav><nav aria-label="Informations légales"><span>© 2026 Expansion Agency</span><a href="/mentions-legales">Mentions légales</a><a href="/confidentialite">Confidentialité</a><a href="/cgv">CGV</a><button type="button" data-cookies>Gérer les cookies</button></nav></footer>
 <script>{
 const $=s=>document.querySelector(s),A=s=>[...document.querySelectorAll(s)];
@@ -37,13 +42,22 @@ const b=$('.mb'),m=$('.mn'),reste=A('main,footer,.bas');
 const ouvre=o=>{b.setAttribute('aria-expanded',o);b.setAttribute('aria-label',o?'Fermer le menu':'Ouvrir le menu');m.classList.toggle('on',o);document.documentElement.style.overflow=o?'hidden':'';reste.forEach(x=>x.inert=o)};
 b.onclick=()=>ouvre(b.getAttribute('aria-expanded')!='true');A('.mn a').forEach(a=>a.addEventListener('click',()=>ouvre(false)));addEventListener('keydown',x=>{if(x.key=='Escape'&&m.classList.contains('on')){ouvre(false);b.focus()}});matchMedia('(min-width:901px)').addEventListener('change',()=>ouvre(false));
 
-/* une seule vidéo à la fois */
-const arret=()=>{A('.vi2 iframe').forEach(f=>{const v=f.parentNode;f.remove();v.firstElementChild.hidden=false});A('.cad2 video').forEach(v=>v.pause())};
-A('.vi2 button').forEach(b=>b.onclick=()=>{arret();const f=document.createElement('iframe');f.src='https://www.youtube-nocookie.com/embed/'+b.dataset.v+'?autoplay=1&rel=0&playsinline=1'+(b.dataset.p||'');f.title=b.getAttribute('aria-label');f.allow='autoplay; encrypted-media; picture-in-picture; fullscreen';f.allowFullscreen=true;b.hidden=true;b.parentNode.append(f);f.focus()});
+/* aperçus muets : ils tournent seulement quand on les voit */
+const calme=matchMedia('(prefers-reduced-motion:reduce)').matches||(navigator.connection&&navigator.connection.saveData);
+if(!calme){const O=new IntersectionObserver(l=>l.forEach(e=>{const v=e.target;e.isIntersecting?v.play().then(()=>v.classList.add('on')).catch(()=>{}):v.pause()}),{threshold:.35});A('.ap').forEach(v=>O.observe(v))}
+/* lecteur en grand */
+const V=$('dialog'),cr=V.querySelector('.cr'),ti=V.querySelector('.lt p'),pr=V.querySelector('.pr2'),su=V.querySelector('.su');let liste=[],n=0;
+const arret=()=>A('.cad2 video').forEach(v=>v.pause());
+const montre=k=>{n=k;const b=liste[k],c=b.closest('article'),h=c.querySelector('h3').textContent;ti.innerHTML='<small></small>';ti.firstChild.textContent=c.querySelector('small').textContent;ti.append(h);cr.innerHTML='';let f;
+if(b.dataset.m){f=document.createElement('video');f.controls=f.autoplay=f.playsInline=true;if('muet' in b.dataset)f.muted=f.loop=true;f.poster=b.firstElementChild.src;f.src=b.dataset.m}
+else{f=document.createElement('iframe');f.src='https://www.youtube-nocookie.com/embed/'+b.dataset.v+'?autoplay=1&rel=0&playsinline=1'+(b.dataset.p||'');f.allow='autoplay; encrypted-media; picture-in-picture; fullscreen';f.allowFullscreen=true}
+f.title=b.getAttribute('aria-label');cr.append(f);pr.disabled=!k;su.disabled=k==liste.length-1;pr.style.opacity=k?1:.35;su.style.opacity=su.disabled?.35:1};
+A('.vi2 button').forEach(b=>b.onclick=()=>{arret();liste=A('.gr article:not([hidden]) .vi2 button');montre(liste.indexOf(b));V.showModal()});
+pr.onclick=()=>n&&montre(n-1);su.onclick=()=>n<liste.length-1&&montre(n+1);V.querySelector('.fe').onclick=()=>V.close();V.onclick=x=>{if(x.target==V)V.close()};V.onclose=()=>{cr.innerHTML=''};
 A('.cad2').forEach(c=>{const v=c.firstElementChild;c.lastElementChild.onclick=()=>{arret();c.classList.add('lu');v.controls=true;v.play().catch(()=>{});v.focus()};v.onended=()=>{c.classList.remove('lu');v.controls=false;v.load()}});
 /* filtres */
 const ch={t:'',s:''},vide=$('.vd');
-A('.fl button').forEach(b=>b.onclick=()=>{const k=b.dataset.k;ch[k]=b.dataset.x;A('.fl [data-k='+k+']').forEach(o=>o.setAttribute('aria-pressed',o==b));let n=0;arret();A('.gr article').forEach(a=>{a.hidden=!!(ch.t&&a.dataset.t!=ch.t||ch.s&&a.dataset.s!=ch.s);n+=!a.hidden});vide.hidden=n>0});
+A('.fl button').forEach(b=>b.onclick=()=>{const k=b.dataset.k;ch[k]=b.dataset.x;A('.fl [data-k='+k+']').forEach(o=>o.setAttribute('aria-pressed',o==b));let n=0;arret();A('.gr article').forEach(a=>{a.hidden=!!(ch.t&&a.dataset.t!=ch.t||ch.s&&a.dataset.s!=ch.s);n+=!a.hidden});const y=$('.suite');y.hidden=!y.querySelector('article:not([hidden])');y.style.marginTop=$('.gg article:not([hidden])')?'':0;vide.hidden=n>0});
 }</script>
 <!--mesure-->
 </body></html>

@@ -10,7 +10,7 @@ const SITE_URL = 'https://www.expansion-agency.com'
 
 const template = fs.readFileSync(path.join(dist, 'index.html'), 'utf8')
 const serveur = path.join(racine, 'dist-ssr', 'entry-server.js')
-const { render, headHtml, PAGES, PAGE_404, REALISATIONS, TYPES, LIBELLE_TYPE } = await import(pathToFileURL(serveur).href)
+const { render, headHtml, PAGES, PAGE_404, REALISATIONS, EXTRAITS, TYPES, LIBELLE_TYPE } = await import(pathToFileURL(serveur).href)
 
 const ZONE_HEAD = /<!--app-head-->[\s\S]*?<!--\/app-head-->/
 const ZONE_APP = '<div id="root" data-hydrate="non"><!--app-html--></div>'
@@ -66,26 +66,33 @@ const METIERS_HTML = `<h2>Créer sa formation en ligne en…</h2><nav class="mt"
 const sur = (t) => t.replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;')
 const RESERVER = 'https://calendly.com/expansionagency/appel-decouverte-formation-en-ligne-clone'
 const passage = (r) => (r.fin ? `&start=${r.debut}&end=${r.fin}` : '')
+const SUR_PAGE = REALISATIONS.filter((r) => !r.horsPage)
 function extraitsHtml() {
+  const tous = [...EXTRAITS, ...SUR_PAGE]
   const bouton = (cle, valeur, nom) =>
     `<button type="button" data-k="${cle}" data-x="${valeur}" aria-pressed="${!valeur}">${nom}</button>`
   const formats = TYPES.map((t) => bouton('t', t.value === 'tous' ? '' : t.value, t.label)).join('')
-  const secteurs = ['', ...new Set(REALISATIONS.map((r) => r.secteur))].map((s) => bouton('s', s, s || 'Tous les métiers')).join('')
-  const cartes = REALISATIONS.map(
-    (r, i) =>
-      `<article data-t="${r.type}" data-s="${r.secteur}"><div class="vi2"><button type="button" data-v="${r.id}"${r.fin ? ` data-p="${sur(passage(r))}"` : ''} aria-label="Lire l’extrait : ${sur(r.titre)}"><img src="/m/r/${r.image}.jpg" alt="Extrait de la formation en ligne : ${sur(r.titre)}" width="960" height="540"${i > 2 ? ' loading="lazy"' : ''} decoding="async"><i></i><span>${r.duree}</span></button></div><small>${r.secteur} · ${LIBELLE_TYPE[r.type]}</small><h3>${sur(r.titre)}</h3><p>${sur(r.texte)}</p><a class="li" href="${RESERVER}" target="_blank" rel="noopener">Créer la mienne</a></article>`,
-  ).join('\n')
-  return `<div class="fl"><div role="group" aria-label="Format">${formats}</div><div role="group" aria-label="Métier">${secteurs}</div></div><h2 class="cache">Extraits de formations en ligne</h2><div class="gr">${cartes}</div><p class="vd" hidden>Pas encore d’extrait pour ce choix. Essayez un autre métier.</p>`
+  const secteurs = ['', ...new Set(tous.map((r) => r.secteur))].map((s) => bouton('s', s, s || 'Tous les métiers')).join('')
+  const carte = (r, i) => {
+    const image = r.cle ? `/m/v/${r.cle}.jpg` : `/m/r/${r.image}.jpg`
+    const source = r.cle ? ` data-m="/m/v/${r.cle}.mp4"${r.son ? '' : ' data-muet'}` : ` data-v="${r.id}"${r.fin ? ` data-p="${sur(passage(r))}"` : ''}`
+    const [l, h] = r.cle ? [1280, 720] : [960, 540]
+    const apercu = r.cle ? `<video class="ap" muted loop playsinline preload="none" src="/m/v/p-${r.cle}.mp4" aria-hidden="true" tabindex="-1"></video>` : ''
+    return `<article data-t="${r.type}" data-s="${r.secteur}"><div class="vi2"><button type="button"${source} aria-label="Lire l’extrait : ${sur(r.titre)}"><img src="${image}" alt="Extrait de la formation en ligne : ${sur(r.titre)}" width="${l}" height="${h}"${r.cle && i < 2 ? '' : ' loading="lazy"'} decoding="async">${apercu}<i></i><span>${r.duree}${r.son || r.id ? '' : ', sans le son'}</span></button></div><small>${r.secteur} · ${LIBELLE_TYPE[r.type]}</small><h3>${sur(r.titre)}</h3><p>${sur(r.texte)}</p><a class="li" href="${RESERVER}" target="_blank" rel="noopener">Créer la mienne</a></article>`
+  }
+  return `<div class="fl"><div role="group" aria-label="Format">${formats}</div><div role="group" aria-label="Métier">${secteurs}</div></div><h2 class="cache">Extraits de formations en ligne</h2><div class="gr gg">${EXTRAITS.map(carte).join('\n')}</div><div class="suite"><h2>D’autres extraits</h2><div class="gr">${SUR_PAGE.map(carte).join('\n')}</div></div><p class="vd" hidden>Pas encore d’extrait pour ce choix. Essayez un autre métier.</p>`
 }
-const VIDEOS_REALISATIONS = REALISATIONS.map((r) => ({
+const VIDEOS_REALISATIONS = [...EXTRAITS, ...SUR_PAGE].map((r) => ({
   '@type': 'VideoObject',
-  '@id': `${SITE_URL}/realisations#video-${r.image}`,
+  '@id': `${SITE_URL}/realisations#video-${r.cle || r.image}`,
   name: `Extrait de formation en ligne : ${r.titre}`,
   description: r.texte,
   duration: r.iso,
   uploadDate: `${r.date}T12:00:00+01:00`,
-  thumbnailUrl: `${SITE_URL}/m/r/${r.image}.jpg`,
-  embedUrl: `https://www.youtube-nocookie.com/embed/${r.id}${r.fin ? `?start=${r.debut}&end=${r.fin}` : ''}`,
+  thumbnailUrl: r.cle ? `${SITE_URL}/m/v/${r.cle}.jpg` : `${SITE_URL}/m/r/${r.image}.jpg`,
+  ...(r.cle
+    ? { contentUrl: `${SITE_URL}/m/v/${r.cle}.mp4` }
+    : { embedUrl: `https://www.youtube-nocookie.com/embed/${r.id}${r.fin ? `?start=${r.debut}&end=${r.fin}` : ''}` }),
   inLanguage: 'fr-FR',
   publisher: { '@id': `${SITE_URL}/#organisation` },
 }))
