@@ -1,5 +1,6 @@
 // Quiz « diagnostic formation en ligne » — version de test (/diagnostic, non indexée).
 // Tous les textes sont dans src/data/quiz.js ; le calcul dans src/lib/quizCalcul.js.
+import ResultatQuiz from './ResultatQuiz'
 import { useEffect, useMemo, useRef, useState } from 'react'
 import { Link } from 'react-router-dom'
 import '../styles/simulateur.css'
@@ -507,9 +508,7 @@ function Calendly({ prenom, email }) {
 }
 
 function Resultat({ r, contact }) {
-  const spe = SPECIALITES.find((s) => s.value === r.specialite) || SPECIALITES.find((s) => s.value === 'autre')
   const loom = LOOMS[r.specialite]
-  const [rdvOuvert, setRdvOuvert] = useState(false)
 
   if (horsCible(r)) {
     return (
@@ -535,86 +534,7 @@ function Resultat({ r, contact }) {
     )
   }
 
-  const { principal, secondaire } = scorePersonas(r)
-  const P = PERSONAS[principal]
-  const res = calculerPotentiel(r)
-  const { niveau } = scoreLead(r)
-
-  return (
-    <div className="quiz-resultat">
-      <p className="simu-etape">Votre simulation · {P.diagnostic.titre}</p>
-      <h2 className="simu-question__titre" tabIndex={-1}>
-        {contact?.prenom ? `${contact.prenom}, voici` : 'Voici'} le potentiel de votre formation en ligne.
-      </h2>
-      <div className="quiz-chiffre">
-        <span className="quiz-chiffre__label">Chiffre d’affaires en ligne estimé</span>
-        <strong>
-          {euros(res.annuel[0])} à {euros(res.annuel[1])}
-        </strong>
-        <span>par an, soit {euros(res.mensuel[0])} à {euros(res.mensuel[1])} par mois</span>
-      </div>
-      <div className="quiz-grille">
-        <div className="quiz-bloc">
-          <span>Ventes estimées</span>
-          <strong>
-            {res.ventes[0]} à {res.ventes[1]} par an
-          </strong>
-          <small>à {euros(res.prix)}, le prix que vous avez choisi</small>
-        </div>
-        {principal === 'C' && res.heuresLiberees > 0 && (
-          <div className="quiz-bloc">
-            <span>Heures libérées</span>
-            <strong>environ {res.heuresLiberees.toLocaleString('fr-FR')} h par an</strong>
-            <small>une partie des sessions passe en vidéo</small>
-          </div>
-        )}
-        {res.objectif > 0 && (
-          <div className="quiz-bloc">
-            <span>Votre objectif : {euros(res.objectif)} par mois</span>
-            <strong>environ {res.ventesMoisObjectif} ventes par mois</strong>
-            <small>
-              {res.objectifAtteignable
-                ? 'Atteignable avec votre audience actuelle.'
-                : 'Atteignable avec de la publicité ou une audience plus grande.'}
-            </small>
-          </div>
-        )}
-      </div>
-      <p className="quiz-hypotheses">
-        Estimation prudente basée sur vos réponses, sans publicité{res.plafonne ? ', plafonnée à notre meilleur résultat client réel' : ''}. Ce n’est ni une
-        promesse ni une garantie de revenus.
-      </p>
-      <div className="quiz-encart">
-        <strong>Ce qu’on a vu pour {spe.eleves}</strong>
-        <p>{P.diagnostic.angleMort}</p>
-        {secondaire && <p>{PERSONAS[secondaire].secondaire}</p>}
-      </div>
-
-      {niveau === 'haut' && (
-        <>
-          <h3 className="quiz-sous-titre">Parlons de votre plan, en 20 minutes</h3>
-          <Calendly prenom={contact?.prenom} email={contact?.email} />
-        </>
-      )}
-      {niveau === 'moyen' && (
-        <>
-          <h3 className="quiz-sous-titre">{loom ? 'Voyez concrètement comment ça se passe' : 'On regarde votre projet ensemble'}</h3>
-          {loom ? (
-            <a className="btn btn--ghost" href={loom} target="_blank" rel="noreferrer">
-              Voir la vidéo pour votre spécialité
-            </a>
-          ) : null}
-          {rdvOuvert ? (
-            <Calendly prenom={contact?.prenom} email={contact?.email} />
-          ) : (
-            <button type="button" className="btn btn--primary" onClick={() => setRdvOuvert(true)}>
-              Réserver un appel gratuit <Fleche />
-            </button>
-          )}
-        </>
-      )}
-    </div>
-  )
+  return <ResultatQuiz r={r} contact={contact} Agenda={Calendly} />
 }
 
 // ------------------------------------------------------------- Envoi ---
@@ -760,6 +680,16 @@ function useRdv(email) {
 export function QuizResultat() {
   const etat = lire()
   useRdv(etat?.contact?.email || null)
+  useEffect(() => {
+    // Profil sans proposition d'appel : le bouton du bas de page n'a pas d'agenda où mener.
+    if (!document.querySelector('#agenda-appel')) return document.querySelector('a[href="#agenda-appel"]')?.remove()
+    // Simulation faite : le bouton du menu mène à l'appel, plus au quiz.
+    document.querySelectorAll('header a.bt, .mn a.bt').forEach((a) => {
+      a.textContent = 'Réserver mon appel'
+      a.setAttribute('href', '#agenda-appel')
+    })
+    document.querySelectorAll('header a[href*="calendly"], .mn a[href*="calendly"]').forEach((a) => a.remove())
+  }, [])
   if (!etat?.contact) return null
   return (
     <div className="quiz-clair">

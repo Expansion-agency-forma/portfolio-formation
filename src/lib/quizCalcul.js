@@ -67,6 +67,11 @@ export function calculerPotentiel(r) {
   }
 }
 
+// Les 4 premiers mois : la part correspondante de l'estimation annuelle, sans effet de lancement ajouté.
+export function quatreMois(res) {
+  return { ca: res.annuel.map((x) => centaine(x / 3)), ventes: res.ventes.map((x) => Math.round(x / 3)) }
+}
+
 // Score par persona : douleur principale +3, secondaires +1, signaux des réponses +1.
 export function scorePersonas(r) {
   const s = { A: 0, B: 0, C: 0, D: 0 }
