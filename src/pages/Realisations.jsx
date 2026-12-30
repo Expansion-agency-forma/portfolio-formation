@@ -32,10 +32,10 @@ function Realisations() {
     <>
       <Navbar
         items={[
-          { href: '/#services', label: 'Comment ça marche' },
+          { href: '/#etapes', label: 'Comment ça marche' },
           { href: '/diagnostic', label: 'Combien rapporte ma formation en ligne ?', className: 'navbar__simu' },
-          { href: '/#temoignages', label: 'Avis' },
-          { href: '/#faq', label: 'FAQ' },
+          { href: '/#avis', label: 'Avis' },
+          { href: '/#questions', label: 'FAQ' },
           { href: 'https://expansion-formation.com', label: 'Entreprises' },
         ]}
         crossLink={{ to: '/', label: 'Accueil' }}

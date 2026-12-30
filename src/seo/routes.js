@@ -8,7 +8,7 @@ export const PAGES = [
     path: '/',
     title: 'Créer et vendre votre formation en ligne | Expansion Agency',
     description:
-      'Agence marketing pour organismes de formation : on filme vos formations dans votre centre, on les monte en modules et on les vend en ligne. Simulez votre potentiel.',
+      'Agence marketing pour organismes de formation : on filme vos formations dans votre centre, on les monte en modules et on les met en ligne. Simulez combien la vôtre pourrait générer.',
     priority: 1.0,
     changefreq: 'weekly',
   },
@@ -92,7 +92,7 @@ export const PAGES = [
     path: '/publicite',
     title: 'Publicité Meta Ads pour organismes de formation | Expansion',
     description:
-      'Campagnes Meta, TikTok, YouTube et Snapchat pour remplir vos formations. Payé au résultat : 15 % du chiffre d’affaires encaissé grâce à nos campagnes. Tournage pub inclus.',
+      'Campagnes Meta, TikTok, YouTube et Snapchat pour remplir vos formations. On écrit, on tourne et on monte vos publicités, puis on suit les demandes. Devis sur mesure.',
     priority: 0.7,
     changefreq: 'monthly',
     fil: 'Publicité',

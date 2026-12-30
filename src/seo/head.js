@@ -181,7 +181,7 @@ export function donneesStructurees(page) {
       {
         '@type': 'Service',
         '@id': `${SITE_URL}/publicite#service`,
-        name: 'Publicité au résultat pour organismes de formation',
+        name: 'Publicité pour organismes de formation',
         serviceType: 'Gestion de campagnes Meta Ads, TikTok Ads, YouTube Ads et Snapchat Ads',
         provider: { '@id': ORG_ID },
         areaServed: { '@type': 'Country', name: 'France' },

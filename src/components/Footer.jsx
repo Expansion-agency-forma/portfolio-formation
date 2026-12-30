@@ -16,7 +16,7 @@ function Footer() {
           ))}
           <Link to="/realisations">Nos réalisations</Link>
           <Link to="/diagnostic">Combien rapporte ma formation en ligne ?</Link>
-          <Link to="/publicite">Publicité au résultat</Link>
+          <Link to="/publicite">Publicité</Link>
           <Link to="/ressources">Ressources et conseils</Link>
         </nav>
 

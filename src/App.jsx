@@ -1,7 +1,6 @@
 import { BrowserRouter, Routes, Route, useLocation } from 'react-router-dom'
 import { useEffect } from 'react'
-import FormationLanding from './pages/FormationLanding'
-import PubLanding from './pages/PubLanding'
+import PageStatique from './pages/PageStatique'
 import MentionsLegales from './pages/MentionsLegales'
 import Cgv from './pages/Cgv'
 import Confidentialite from './pages/Confidentialite'
@@ -46,6 +45,19 @@ function Head() {
   return null
 }
 
+// L'accueil et /publicite sont des pages HTML autonomes : on y va par un vrai chargement de page,
+// sinon le bouton « retour » du navigateur changerait l'adresse sans changer la page.
+const PAGES_AUTONOMES = ['/', '/publicite']
+function ouvrirPagesAutonomes(e) {
+  if (e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return
+  const lien = e.target.closest?.('a[href]')
+  if (!lien || lien.target === '_blank' || lien.origin !== window.location.origin) return
+  if (!PAGES_AUTONOMES.includes(lien.pathname) || lien.pathname === window.location.pathname) return
+  e.preventDefault()
+  e.stopPropagation()
+  window.location.assign(lien.href)
+}
+
 // Applique le choix du bandeau cookies : rien n'est chargé sans accord.
 function appliquerConsentement(choix) {
   if (choix?.mesure) activerAnalytics({ publicite: choix.publicite })
@@ -65,6 +77,12 @@ export function AppShell() {
   }, [])
 
   useEffect(() => {
+    if (import.meta.env.DEV) return undefined
+    document.addEventListener('click', ouvrirPagesAutonomes, true)
+    return () => document.removeEventListener('click', ouvrirPagesAutonomes, true)
+  }, [])
+
+  useEffect(() => {
     const choix = lireConsentement()
     if (choix) appliquerConsentement(choix)
     return surConsentement(appliquerConsentement)
@@ -77,8 +95,8 @@ export function AppShell() {
       {/* Statistiques de visites sans cookie ni donnée personnelle (Vercel Web Analytics) */}
       <Analytics />
       <Routes>
-        <Route path="/" element={<FormationLanding />} />
-        <Route path="/publicite" element={<PubLanding />} />
+        <Route path="/" element={<PageStatique />} />
+        <Route path="/publicite" element={<PageStatique />} />
         <Route path="/mentions-legales" element={<MentionsLegales />} />
         <Route path="/cgv" element={<Cgv />} />
         <Route path="/confidentialite" element={<Confidentialite />} />

@@ -6,7 +6,7 @@ import { AppShell } from './App.jsx'
 import { headHtml } from './seo/head.js'
 import { PAGES, PAGE_404 } from './seo/routes.js'
 
-export { PAGES, PAGE_404 }
+export { PAGES, PAGE_404, headHtml }
 
 export function render(url) {
   const html = renderToString(

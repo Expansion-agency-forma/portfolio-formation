@@ -1,0 +1,13 @@
+/* Le bandeau cookies aux couleurs claires des pages autonomes. */
+#mesure {
+    --space-1: 0.25rem; --space-2: 0.5rem; --space-3: 0.75rem; --space-4: 1rem; --space-5: 1.5rem;
+    --color-bg-soft: #ffffff; --color-bg-muted: #faf7f0;
+    --color-text: #14110d; --color-text-muted: #5b544a;
+    --color-border: rgba(20, 17, 13, 0.1); --color-border-strong: rgba(20, 17, 13, 0.22);
+    --color-gold: #8a6410; --color-gold-soft: #f6ead0; --color-gold-border: rgba(138, 100, 16, 0.35);
+    --font-sans: 'Inter Tight', system-ui, sans-serif;
+    --fs-base: 1rem; --fs-sm: 0.9375rem; --fs-xs: 0.8125rem; --lh-snug: 1.2; --lh-normal: 1.5;
+    --radius-sm: 10px; --radius-md: 18px; --radius-full: 999px;
+    --shadow-lg: 0 18px 50px rgba(20, 17, 13, 0.18);
+    --dur-fast: 0.18s; --dur-med: 0.35s; --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+}

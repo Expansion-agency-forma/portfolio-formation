@@ -1,5 +1,4 @@
 import { useEffect, useId, useState } from 'react'
-import { Link } from 'react-router-dom'
 import {
   enregistrerConsentement,
   lireConsentement,
@@ -71,9 +70,9 @@ function BandeauCookies() {
         Avec votre accord, nous mesurons l’audience du site (Google Analytics)
         {AVEC_PUBLICITE ? ' et l’efficacité de nos publicités (Meta)' : ''} pour l’améliorer. Vous pouvez
         changer d’avis à tout moment via «&nbsp;Gérer les cookies&nbsp;» en bas de page.{' '}
-        <Link to="/confidentialite" className="cookies__lien">
+        <a href="/confidentialite" className="cookies__lien">
           En savoir plus
-        </Link>
+        </a>
       </p>
 
       {details && (
