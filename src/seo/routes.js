@@ -142,6 +142,12 @@ export const PAGES = [
     fil: 'Confidentialité',
   },
   {
+    path: '/resultat',
+    title: 'Votre simulation | Expansion Agency',
+    description: 'Le résultat de votre simulation de formation en ligne.',
+    noindex: true,
+  },
+  {
     path: '/merci',
     title: 'Merci — Expansion Agency',
     description: 'Votre rendez-vous est confirmé.',

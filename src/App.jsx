@@ -46,7 +46,7 @@ function Head() {
 
 // L'accueil, /publicite et /realisations sont des pages HTML autonomes : on y va par un vrai chargement de page,
 // sinon le bouton « retour » du navigateur changerait l'adresse sans changer la page.
-const PAGES_AUTONOMES = ['/', '/publicite', '/realisations']
+const PAGES_AUTONOMES = ['/', '/publicite', '/realisations', '/resultat']
 function ouvrirPagesAutonomes(e) {
   if (e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return
   const lien = e.target.closest?.('a[href]')
@@ -105,6 +105,7 @@ export function AppShell() {
         <Route path="/simulation" element={<Simulation />} />
         <Route path="/simulateur-toilettage" element={<SimulateurNiche key="toilettage" niche="toilettage" />} />
         <Route path="/simulateur-metiers-animaliers" element={<SimulateurNiche key="animalier" niche="animalier" />} />
+        <Route path="/resultat" element={<PageStatique />} />
         <Route path="/realisations" element={<PageStatique />} />
         <Route path="/cfa" element={<Cfa />} />
         {PAGES_FORMATION.map((s) => (

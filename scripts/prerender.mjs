@@ -25,7 +25,7 @@ function fichierPour(chemin) {
 }
 
 // Pages autonomes : HTML écrit à la main, avec le même <head> SEO et la même mesure d'audience.
-const STATIQUES = { '/': 'accueil.html', '/publicite': 'publicite.html', '/realisations': 'realisations.html' }
+const STATIQUES = { '/': 'accueil.html', '/publicite': 'publicite.html', '/realisations': 'realisations.html', '/resultat': 'resultat.html' }
 const manifeste = JSON.parse(fs.readFileSync(path.join(dist, '.vite', 'manifest.json'), 'utf8'))
 fs.rmSync(path.join(dist, '.vite'), { recursive: true })
 
