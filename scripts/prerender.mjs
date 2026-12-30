@@ -36,6 +36,32 @@ function stylesDe(cle, vus = new Set()) {
   return [...(m.imports || []).flatMap((c) => stylesDe(c, vus)), ...(m.css || [])]
 }
 
+// Vidéos de l'accueil, décrites pour Google : [fichier, image, durée, titre, description].
+const VIDEOS = [
+  ['t_melanie', 'p_melanie', 'PT2M30S', 'Témoignage de Mélanie, L’Atypique Headspa', 'Mélanie raconte le tournage de ses quatre formations en ligne en soins du cheveu et head spa, filmées en deux jours.'],
+  ['t_johanna', 'p_johanna', 'PT1M14S', 'Témoignage de Johanna, Beauty Mood', 'Johanna, organisme de formation en onglerie à Beaumont-lès-Valence, pendant le tournage de sa formation en ligne.'],
+  ['t_nadia', 'p_nadia', 'PT32S', 'Témoignage de Nadia, NDA Beauty', 'Nadia parle juste après le tournage de sa formation en ligne en prothésie ongulaire.'],
+  ['x_headspa', 'pb_headspa', 'PT34S', 'Extrait de formation en ligne : le rituel head spa', 'Extrait d’une formation head spa filmée par Expansion Agency.'],
+  ['x_sourcils', 'pb_sourcils', 'PT28S', 'Extrait de formation en ligne : brow lift et épilation au fil', 'Extrait d’une formation sourcils filmée par Expansion Agency.'],
+  ['x_cils', 'pb_cils', 'PT26S', 'Extrait de formation en ligne : les extensions de cils', 'Extrait d’une formation en extensions de cils filmée par Expansion Agency.'],
+  ['x_ongles', 'pb_ongles', 'PT34S', 'Extrait de formation en ligne : le vernis semi-permanent', 'Extrait d’une formation en onglerie filmée par Expansion Agency.'],
+].map(([video, image, duration, name, description]) => ({
+  '@type': 'VideoObject',
+  '@id': `${SITE_URL}/#video-${video}`,
+  name,
+  description,
+  duration,
+  uploadDate: '2026-12-30T15:00:00+01:00',
+  thumbnailUrl: `${SITE_URL}/m/${image}.jpg`,
+  contentUrl: `${SITE_URL}/m/${video}.mp4`,
+  inLanguage: 'fr-FR',
+  publisher: { '@id': `${SITE_URL}/#organisation` },
+}))
+
+// Liens vers toutes les pages métiers, tirés de la liste des pages du site.
+const lienMetier = (p) => `<a href="${p.path}">${p.fil.replace(/&/g, '&amp;')}</a>`
+const METIERS_HTML = `<h2>Créer sa formation en ligne en…</h2><nav class="mt" aria-label="Créer sa formation en ligne par métier">${PAGES.filter((p) => p.secteur && p.filParent).map(lienMetier).join('')}</nav>`
+
 const texte = (html) =>
   html.replace(/<[^>]+>/g, ' ').replace(/&nbsp;|\u00a0/g, ' ').replace(/&amp;/g, '&').replace(/\s+/g, ' ').trim()
 
@@ -49,6 +75,7 @@ function pageStatique(chemin) {
   const tete = headHtml(chemin).replace(/(<script type="application\/ld\+json"[^>]*>)([\s\S]*?)(<\/script>)/, (_, a, json, b) => {
     const d = JSON.parse(json)
     d['@graph'].find((n) => n['@type'] === 'FAQPage').mainEntity = questions
+    if (chemin === '/') d['@graph'].push(...VIDEOS)
     return a + JSON.stringify(d).replace(/</g, '\\u003c') + b
   })
   const communs = template.match(/<meta name="google-site-verification"[^>]*>|<link rel="(?:icon|apple-touch-icon)"[^>]*>/g).join('\n    ')
@@ -57,6 +84,7 @@ function pageStatique(chemin) {
   const script = `<script type="module" src="/${manifeste['src/statique/mesure.jsx'].file}"></script>`
   return source
     .replace('<!--entete-->', () => [communs, '<meta name="theme-color" content="#fbf6ea" />', tete, polices, styles].join('\n    '))
+    .replace('<!--metiers-->', () => METIERS_HTML)
     .replace('<!--mesure-->', () => script)
 }
 

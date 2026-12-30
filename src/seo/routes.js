@@ -8,7 +8,7 @@ export const PAGES = [
     path: '/',
     title: 'Créer et vendre votre formation en ligne | Expansion Agency',
     description:
-      'Agence marketing pour organismes de formation : on filme vos formations dans votre centre, on les monte en modules et on les met en ligne. Simulez combien la vôtre pourrait générer.',
+      'Agence marketing pour organismes de formation : on filme vos formations dans votre centre, on les monte en modules et on les vend en ligne. Simulez votre potentiel.',
     priority: 1.0,
     changefreq: 'weekly',
   },
