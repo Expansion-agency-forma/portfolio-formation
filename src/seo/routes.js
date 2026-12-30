@@ -155,8 +155,9 @@ export const PAGES = [
   },
   {
     path: '/diagnostic',
-    title: 'Combien rapporterait votre formation en ligne ? Diagnostic gratuit | Expansion Agency',
-    description: 'Diagnostic gratuit en 2 minutes pour les centres de formation : estimation chiffrée, plan adapté à votre situation et prochaines étapes pour mettre votre formation en ligne.',
+    hydrate: false,
+    title: 'Combien rapporterait votre formation en ligne ? Simulation gratuite | Expansion Agency',
+    description: 'Simulation gratuite pour les centres de formation : estimation chiffrée, plan adapté à votre situation et prochaines étapes pour mettre votre formation en ligne.',
   },
 ]
 

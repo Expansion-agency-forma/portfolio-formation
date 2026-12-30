@@ -87,11 +87,9 @@ export const DOULEURS = [
 // Un témoignage s'affiche dès qu'il a un prénom ET une citation ou une vidéo.
 // formulaire: true → cette vidéo s'affiche aussi sous le formulaire (une seule).
 export const TEMOIGNAGES = [
-  { persona: 'A', specialite: 'onglerie', prenom: '', centre: '', ville: '', photo: '', citation: '', video: '', affiche: '', apres: '' }, // À REMPLIR
-  { persona: 'B', specialite: 'btp', prenom: '', centre: '', ville: '', photo: '', citation: '', video: '', affiche: '', apres: '' }, // À REMPLIR
-  { persona: 'C', specialite: 'cils', prenom: '', centre: '', ville: '', photo: '', citation: '', video: '', affiche: '', apres: '' }, // À REMPLIR (client qui a récupéré du temps)
-  { persona: 'D', specialite: 'esthetique', prenom: '', centre: '', ville: '', photo: '', citation: '', video: '', affiche: '', apres: '' }, // À REMPLIR
-  { persona: 'A', specialite: 'coiffure', prenom: '', centre: '', ville: '', photo: '', citation: '', video: '', affiche: '', apres: '' }, // À REMPLIR
+  { persona: '', specialite: 'bien-etre', prenom: 'Mélanie', centre: 'L’Atypique Headspa', ville: '', photo: '', citation: '', video: '/m/t_melanie.mp4', affiche: '/m/p_melanie.jpg', apres: '' },
+  { persona: '', specialite: 'onglerie', prenom: 'Johanna', centre: 'Beauty Mood', ville: '', photo: '', citation: '', video: '/m/t_johanna.mp4', affiche: '/m/p_johanna.jpg', apres: '' },
+  { persona: '', specialite: 'onglerie', prenom: 'Nadia', centre: 'NDA Beauty', ville: '', photo: '', citation: '', video: '/m/t_nadia.mp4', affiche: '/m/p_nadia.jpg', apres: '', formulaire: true },
 ]
 
 // ------------------------------------------------------- Question « oui » ---

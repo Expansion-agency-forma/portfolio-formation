@@ -34,7 +34,7 @@ import { track, trackCustom } from '../lib/pixel'
 import { evenementGA, rdvReserve } from '../lib/analytics'
 import { lireSource, ajouterSourceCalendly } from '../lib/attribution'
 
-const STOCKAGE = 'expansion-diagnostic-v1'
+const STOCKAGE = 'expansion-diagnostic-v2'
 const euros = (x) => `${Math.round(x).toLocaleString('fr-FR')} €`
 
 function Fleche() {
@@ -48,7 +48,7 @@ function Fleche() {
 // ------------------------------------------------------------- Parcours ---
 // La liste des écrans dépend des réponses (persona, hors cible…).
 function etapes(r) {
-  const liste = ['structure', 'specialite', 'douleur', 'secondaires', 'preuve', 'oui', 'notes', 'depuis']
+  const liste = ['specialite', 'structure', 'douleur', 'secondaires', 'preuve', 'oui', 'notes', 'depuis']
   const p = r.douleur && PERSONAS[r.douleur]
   if (p) p.questions.forEach((q) => liste.push(`pq:${q.id}`))
   liste.push('resultatVoulu', 'adapte', 'eleves', 'communaute')
@@ -473,7 +473,7 @@ function Formulaire({ onEnvoyer, envoi }) {
 function Calendly({ prenom, email }) {
   const ref = useRef(null)
   useEffect(() => {
-    const params = new URLSearchParams({ hide_gdpr_banner: '1', background_color: '1f0808', text_color: 'ffffff', primary_color: 'c9a84c' })
+    const params = new URLSearchParams({ hide_gdpr_banner: '1', background_color: 'ffffff', text_color: '14110d', primary_color: '8c6212' })
     const url = ajouterSourceCalendly(`${CALENDLY_QUIZ}?${params}`)
     const lancer = () => {
       if (!ref.current || !window.Calendly) return
@@ -542,7 +542,7 @@ function Resultat({ r, contact }) {
 
   return (
     <div className="quiz-resultat">
-      <p className="simu-etape">Votre diagnostic · {P.diagnostic.titre}</p>
+      <p className="simu-etape">Votre simulation · {P.diagnostic.titre}</p>
       <h2 className="simu-question__titre" tabIndex={-1}>
         {contact?.prenom ? `${contact.prenom}, voici` : 'Voici'} le potentiel de votre formation en ligne.
       </h2>
@@ -598,7 +598,7 @@ function Resultat({ r, contact }) {
       )}
       {niveau === 'moyen' && (
         <>
-          <h3 className="quiz-sous-titre">Voyez concrètement comment ça se passe</h3>
+          <h3 className="quiz-sous-titre">{loom ? 'Voyez concrètement comment ça se passe' : 'On regarde votre projet ensemble'}</h3>
           {loom ? (
             <a className="btn btn--ghost" href={loom} target="_blank" rel="noreferrer">
               Voir la vidéo pour votre spécialité
@@ -725,8 +725,55 @@ function signalerRdv(email) {
 // ------------------------------------------------------------- Application ---
 const VIDE = { i: -1, r: {}, contact: null }
 
-export default function Diagnostic() {
-  const [etat, setEtat] = useState(() => (typeof window !== 'undefined' && lire()) || VIDE)
+function garderEtat(etat) {
+  try {
+    window.localStorage.setItem(STOCKAGE, JSON.stringify(etat))
+  } catch {
+    /* navigation privée */
+  }
+}
+
+// Depuis l'accueil, le métier est déjà choisi. Un quiz commencé pour ce métier reprend où il s'était arrêté.
+function depart(metier) {
+  const avant = lire()
+  if (avant && avant.i > 0 && !avant.contact && (!metier || avant.r?.specialite === metier)) return avant
+  return metier ? { i: 1, r: { specialite: metier }, contact: null } : { i: 0, r: {}, contact: null }
+}
+
+// Rendez-vous pris dans l'agenda du résultat.
+function useRdv(email) {
+  const ref = useRef(null)
+  ref.current = email
+  useEffect(() => {
+    const ecoute = (e) => {
+      if (e.origin === 'https://calendly.com' && e.data?.event === 'calendly.event_scheduled') {
+        track('Schedule')
+        rdvReserve('diagnostic')
+        signalerRdv(ref.current)
+      }
+    }
+    window.addEventListener('message', ecoute)
+    return () => window.removeEventListener('message', ecoute)
+  }, [])
+}
+
+export function QuizResultat() {
+  const etat = lire()
+  useRdv(etat?.contact?.email || null)
+  if (!etat?.contact) return null
+  return (
+    <div className="quiz-clair">
+      <Resultat r={etat.r} contact={etat.contact} />
+    </div>
+  )
+}
+
+export function QuizIntegre({ metier, cadre }) {
+  return <Diagnostic integre metier={metier} conteneur={cadre} />
+}
+
+export default function Diagnostic({ integre = false, metier = '', conteneur = null }) {
+  const [etat, setEtat] = useState(() => (typeof window !== 'undefined' && (integre ? depart(metier) : lire())) || VIDE)
   const [envoi, setEnvoi] = useState(false)
   const haut = useRef(null)
   const { i, r, contact } = etat
@@ -734,36 +781,23 @@ export default function Diagnostic() {
   const id = i >= 0 ? liste[i] : 'intro'
   const spe = SPECIALITES.find((s) => s.value === r.specialite) || SPECIALITES.find((s) => s.value === 'autre')
   const P = r.douleur ? PERSONAS[r.douleur] : null
-  const emailRef = useRef(null)
-  emailRef.current = contact?.email || null
+  useRdv(contact?.email || null)
 
   useEffect(() => {
-    try {
-      window.localStorage.setItem(STOCKAGE, JSON.stringify(etat))
-    } catch {
-      /* navigation privée */
-    }
+    garderEtat(etat)
   }, [etat])
 
   useEffect(() => {
-    haut.current?.scrollIntoView({ behavior: 'instant', block: 'start' })
+    if (integre) {
+      // Le cadre ne remonte que si son début n'est plus visible.
+      const y = conteneur?.getBoundingClientRect().top ?? 100
+      if (y < 60 || y > window.innerHeight * 0.6) conteneur?.scrollIntoView({ behavior: 'smooth', block: 'start' })
+    } else haut.current?.scrollIntoView({ behavior: 'instant', block: 'start' })
     if (i >= 0) {
       trackCustom('QuizEtape', { etape: id, numero: i + 1 })
       evenementGA('quiz_etape', { etape: id, numero: i + 1 })
     }
-  }, [i, id])
-
-  useEffect(() => {
-    const ecoute = (e) => {
-      if (e.origin === 'https://calendly.com' && e.data?.event === 'calendly.event_scheduled') {
-        track('Schedule')
-        rdvReserve('diagnostic')
-        signalerRdv(emailRef.current)
-      }
-    }
-    window.addEventListener('message', ecoute)
-    return () => window.removeEventListener('message', ecoute)
-  }, [])
+  }, [i, id, integre, conteneur])
 
   const suivant = (patch = {}) =>
     setEtat((e) => {
@@ -781,11 +815,12 @@ export default function Diagnostic() {
     trackCustom(donnees.qualifie === 'oui' ? 'LeadQualifie' : 'LeadNonQualifie')
     evenementGA('generate_lead', { source: 'diagnostic' })
     await poster(donnees)
-    setEnvoi(false)
-    setEtat((e) => ({ ...e, contact: c, i: e.i + 1 }))
+    // Le contact est envoyé : le résultat s'ouvre sur sa propre page.
+    garderEtat({ ...etat, contact: c, i: i + 1 })
+    window.location.assign('/resultat')
   }
 
-  const cadre = (contenu, etiquette = 'Votre diagnostic') => (
+  const cadre = (contenu, etiquette = 'Votre simulation') => (
     <Cadre index={i} total={liste.length - 1} onRetour={retour} etiquette={etiquette}>
       {contenu}
     </Cadre>
@@ -795,15 +830,15 @@ export default function Diagnostic() {
   if (id === 'intro') {
     ecran = (
       <div className="simu-intro">
-        <p className="simu-etape">Diagnostic gratuit · environ 2 minutes</p>
+        <p className="simu-etape">Simulation gratuite</p>
         <h1 className="simu-question__titre quiz-intro__titre">{surligner('Combien **rapporterait votre formation**, une fois en ligne ?')}</h1>
         <p className="simu-question__aide">
-          Répondez à quelques questions sur votre activité : vous obtenez un diagnostic personnalisé, un plan et une estimation
-          chiffrée.
+          Répondez à quelques questions sur votre activité : vous obtenez une estimation chiffrée et un plan adapté
+          à votre situation.
         </p>
         <div className="simu-actions">
           <button type="button" className="btn btn--primary" onClick={() => setEtat((e) => ({ ...e, i: 0 }))}>
-            Commencer mon diagnostic <Fleche />
+            Commencer la simulation <Fleche />
           </button>
         </div>
       </div>
@@ -1030,10 +1065,18 @@ export default function Diagnostic() {
         <Resultat r={r} contact={contact} />
         <p className="quiz-recommencer">
           <button type="button" className="simu-lien" onClick={recommencer}>
-            Refaire le diagnostic
+            Refaire la simulation
           </button>
         </p>
       </>
+    )
+  }
+
+  if (integre) {
+    return (
+      <div className="quiz-clair qz-integre" ref={haut}>
+        <div className="simu-main">{ecran}</div>
+      </div>
     )
   }
 

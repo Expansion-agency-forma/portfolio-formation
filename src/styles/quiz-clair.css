@@ -359,3 +359,8 @@ body:has(.simu-page.quiz-clair) { background: #ffffff; }
 .quiz-clair .quiz-bloc p, .quiz-clair .quiz-bloc small { color: var(--qz-texte); }
 .quiz-clair .quiz-resume { margin: -4px 0 0; padding: 14px 16px; border-radius: 14px; background: #f7f4ee; color: var(--qz-texte); font-size: 16px; line-height: 1.55; }
 .quiz-clair .quiz-prix:focus { outline: none; border-bottom-width: 3px; }
+
+/* Même allure que la nouvelle page d'accueil : le quiz commence là-bas et continue ici. */
+.quiz-clair .simu-question__titre { font-weight: 500; letter-spacing: -0.034em; }
+.quiz-clair .qz-logo { font-weight: 600; }
+.simu-page.quiz-clair { background: linear-gradient(180deg, #faf5e9 0, #ffffff 340px); }

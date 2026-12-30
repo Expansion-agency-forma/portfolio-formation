@@ -6,7 +6,7 @@ import { initPixel, desactiverPixel } from '../lib/pixel'
 import { activerAnalytics, desactiverAnalytics } from '../lib/analytics'
 import { lireConsentement, surConsentement, ouvrirPreferencesCookies } from '../lib/consentement'
 import { initialiserSource, suivreClicsCalendly } from '../lib/attribution'
-import { brancherFormulaire } from './formulaire'
+import { brancherQuiz } from './formulaire'
 import './cookies-clair.css'
 
 function appliquer(choix) {
@@ -18,7 +18,7 @@ function appliquer(choix) {
 
 initialiserSource()
 suivreClicsCalendly()
-brancherFormulaire()
+brancherQuiz()
 const choix = lireConsentement()
 if (choix) appliquer(choix)
 surConsentement(appliquer)

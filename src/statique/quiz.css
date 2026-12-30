@@ -1,0 +1,50 @@
+/* Quiz intégré dans les pages autonomes : variables et boutons du site React, limités au quiz. */
+.qz-hote {
+  --font-sans: 'Inter Tight', Arial, sans-serif;
+  --fs-lg: 1.0625rem; --fs-base: 1rem; --fs-sm: 0.9375rem; --fs-xs: 0.8125rem;
+  --fs-display-md: 2rem;
+  --lh-tight: 1.05; --lh-snug: 1.2; --lh-normal: 1.5; --tracking-tight: -0.03em;
+  --space-1: 0.25rem; --space-2: 0.5rem; --space-3: 0.75rem; --space-4: 1rem; --space-5: 1.5rem; --space-6: 2rem; --space-7: 3rem; --space-8: 4rem; --space-9: 4rem;
+  --radius-sm: 10px; --radius-md: 16px; --radius-lg: 24px; --radius-full: 9999px;
+  --shadow-sm: none; --shadow-gold: none;
+  --color-gold: #c9a84c; --color-gold-hover: #d4b85c;
+  --container-pad: 0px;
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1); --dur-fast: 180ms; --dur-med: 320ms;
+  font-family: var(--font-sans);
+  font-size: 1rem;
+  line-height: 1.5;
+}
+.qz-hote *, .qz-hote *::before, .qz-hote *::after { box-sizing: border-box; }
+.qz-hote h2, .qz-hote h3, .qz-hote p, .qz-hote figure, .qz-hote blockquote, .qz-hote ol, .qz-hote ul { margin: 0; }
+.qz-hote button { font-family: inherit; }
+.qz-hote .btn { display: inline-flex; align-items: center; justify-content: center; gap: 12px; padding: 0 28px; min-height: 54px; border: 1px solid transparent; font: 600 17px var(--font-sans); text-decoration: none; cursor: pointer; }
+.qz-hote .btn--ghost { background: #fff; border-color: #d9cfbe; border-radius: 999px; color: #14110d; }
+.qz-hote .btn svg { width: 16px; height: 16px; }
+.qz-hote .quiz-clair { background: none; }
+
+/* Dans le cadre de l'accueil */
+.qz-hote .qz-integre .simu-main { max-width: none; margin: 0; padding: 0; }
+.qz-hote .qz-integre .qz-retour { position: absolute; top: 0; left: 0; width: 38px; height: 38px; margin: 0; box-shadow: none; }
+.qz-hote .qz-integre .simu-question { position: relative; }
+.qz-hote .qz-integre .simu-question { display: block; }
+.qz-hote .qz-integre .simu-question > * + * { margin-top: 16px; }
+.qz-hote .qz-integre .simu-question > .qz-progression { margin: 10px 0 0; }
+.qz-hote .qz-integre .simu-question > .qz-retour + .qz-progression { margin: 0 8px 0 54px; top: 17px; }
+.qz-hote .qz-integre .simu-question > .qz-progression + * { margin-top: 54px; }
+.qz-hote .qz-integre .simu-question__titre { font-size: clamp(23px, 2vw, 28px); line-height: 1.16; }
+.qz-hote .qz-integre .simu-question__aide { margin-top: 10px; font-size: 16px; }
+.qz-hote .qz-integre .simu-option { min-height: 56px; font-size: 16px; box-shadow: none; }
+.qz-hote .qz-integre .qz-tuile { min-height: 132px; }
+.qz-hote .qz-integre .qz-carrousel { margin-inline: 0; padding-inline: 0; }
+.qz-hote .qz-integre .qz-carte { flex-basis: min(70%, 220px); }
+.qz-hote .qz-integre .simu-contact { gap: 14px; }
+.qz-hote .qz-integre .simu-champs { grid-template-columns: 1fr; }
+.qz-hote .qz-integre .simu-actions .btn--primary { width: 100%; }
+
+/* Sur la page résultat */
+.qz-hote .quiz-resultat .simu-question__titre { font-size: clamp(32px, 3.6vw, 52px); font-weight: 500; line-height: 1.06; }
+.qz-hote .quiz-chiffre strong { font-family: 'Instrument Serif', Georgia, serif; font-style: italic; font-weight: 400; font-size: clamp(40px, 5.4vw, 76px); color: #8c6212; }
+.qz-hote .quiz-resultat .quiz-hypotheses { color: #5b544a; font-size: 15px; }
+.qz-hote .quiz-resultat .quiz-encart p, .qz-hote .quiz-resultat .quiz-bloc small { font-size: 16px; }
+.qz-hote .quiz-resultat .btn { justify-self: start; }
+@media (prefers-reduced-motion: reduce) { .qz-hote * { transition: none !important; animation: none !important; } }
